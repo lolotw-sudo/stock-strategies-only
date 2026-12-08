@@ -722,6 +722,10 @@
         html += '</div>';
       }
       html += '<div class="plan-block"><span class="plan-k">後續觀察</span>' + esc(plan.watch_for) + '</div>';
+      if (a.chapter10 && a.chapter10.rhythm) {
+        html += '<div class="plan-block"><span class="plan-k">節奏</span>' + esc(a.chapter10.rhythm) +
+                '。每日只回答三問：結構破了沒／浮動獲利到 1R 沒／有沒有 12-3 的假突破特徵（跳空開高、最高點就在開盤附近、收盤大幅回落）。</div>';
+      }
     } else {
       html += '<div class="verdict-text">' + esc(a.verdict) + '</div>';
     }

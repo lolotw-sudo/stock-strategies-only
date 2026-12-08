@@ -61,20 +61,67 @@ def test_all_four_filters_fail(r0901):
     assert ch["total"] == 4
 
 
-def test_risk_reward_matches_manual(r0901):
-    """10-4：第一道壓力＝季線 1879，(1879−1865)÷(1865−1810)＝0.25。"""
+def test_risk_reward_uses_swing_target(r0901):
+    """12-1（波段節奏）：風報比改用波段目標算，不是用近在眼前的第一道壓力。
+
+    2308 上方 60 日窗口內沒有落在 +25%～+50% 的前波高，故目標取 +25% 推估 2331.25，
+    風報比 (2331.25−1865)÷(1865−1753.48)＝4.18 看似良好；但第一道壓力（季線 1879）
+    只差 14 元、不到 1R（111.52 元），走不到波段目標就先撞牆，因此這關仍不通過——
+    手冊 10-6 的「四項濾網全不通過」結論不變。
+    """
     ch = r0901["chapter10"]
     assert ch["resistance"] == {"price": 1879.0, "label": "季線"}
+    assert ch["swing_target"]["estimated"] is True
+    assert ch["swing_target"]["price"] == pytest.approx(2331.25, abs=0.01)
     rr = next(f for f in ch["filters"] if f["name"] == "風報比")
-    assert rr["value"] == pytest.approx(0.25, abs=0.01)
+    assert rr["value"] == pytest.approx(4.18, abs=0.02)
+    assert rr["pass"] is False
 
 
-def test_initial_stop_is_signal_bar_low(r0901):
-    """10-3①：初始停損唯一方法是訊號K最低點，不是前波低點法。"""
+def test_initial_stop_widened_by_daily_range(r0901):
+    """10-3①＋12-2：起點仍是訊號K最低點，但距離不得小於 1.5×日均振幅（兩者取寬）。
+
+    2308 訊號K最低點 1810 只離收盤 2.95%，近 5 日均振幅 3.99% → 下限 5.98%，
+    停損放寬到 1753.48。放寬後部位要縮（12-3），係數 5%÷5.98%＝0.84。
+    """
     stop = r0901["chapter10"]["stop"]
-    assert stop["price"] == 1810.0
-    assert stop["risk_pct"] == pytest.approx(2.95, abs=0.01)
-    assert stop["void"] is False                 # 2.95% 未超過 5% 上限
+    assert stop["bar_low"] == 1810.0             # 10-3① 的起點沒有被換掉
+    assert stop["widened"] is True
+    assert stop["atr_pct"] == pytest.approx(3.99, abs=0.05)
+    assert stop["price"] == pytest.approx(1753.48, abs=0.05)
+    assert stop["risk_pct"] == pytest.approx(5.98, abs=0.05)
+    assert stop["position_factor"] == pytest.approx(0.84, abs=0.02)
+    assert stop["void"] is False                 # 5.62% 未超過 15% 上限
+
+
+def test_stop_cap_is_15_pct():
+    """12-1：波段欄的停損上限是 15%，不是短線的 5%。"""
+    from stock_strategies.kline_report import CH10_STOP_MAX_PCT
+    assert CH10_STOP_MAX_PCT == 0.15
+
+
+def test_swing_target_prefers_real_prior_high():
+    """12-1：波段目標 25%～50%，區間內有前波高就用它，沒有才用 +25% 推估。"""
+    from stock_strategies.kline_report import _swing_target
+    highs = [(10, pd.Timestamp("2026-07-01"), 130.0), (20, pd.Timestamp("2026-08-01"), 160.0)]
+    t = _swing_target(100.0, highs)
+    assert t == {"price": 130.0, "label": "07/01 前波高", "estimated": False}
+    t2 = _swing_target(100.0, [(10, pd.Timestamp("2026-07-01"), 110.0)])   # 只有 +10%，不在區間
+    assert t2["estimated"] is True and t2["price"] == pytest.approx(125.0)
+
+
+def test_daily_range_pct():
+    """12-2：日均振幅＝近 10 日（最高−最低）÷收盤 的平均。"""
+    from stock_strategies.kline_report import _daily_range_pct
+    df = pd.DataFrame({"high": [110.0] * 10, "low": [90.0] * 10, "close": [100.0] * 10})
+    assert _daily_range_pct(df, 9) == pytest.approx(0.20)
+
+
+def test_daily_range_window_follows_manual_case():
+    """12-2 案例：國巨 2327 於 2026-12-07 近 5 日均振幅約 8%，1.5 倍即手冊寫的「至少 12%」。"""
+    from stock_strategies.kline_report import SWING_ATR_DAYS, SWING_STOP_ATR_MULT
+    assert SWING_ATR_DAYS == 5
+    assert SWING_STOP_ATR_MULT == 1.5
 
 
 def test_conclusion_matches_manual(r0901):

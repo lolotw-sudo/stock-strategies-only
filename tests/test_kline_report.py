@@ -254,3 +254,23 @@ def test_2408_pure_downtrend_without_breakout_still_bearish():
     w = r["wave"]
     assert w["broke_above_last_high"] is False
     assert w["trend"] == "空頭"
+
+
+def test_high_position_uses_ma10_not_ma5():
+    """12-1（波段節奏）：高檔部位的移動停利改用中期 MA10 法。
+
+    MA5 法是手冊 7-5 自己標為「短線波段」的尺度，在波段節奏下太緊，
+    會把正常回檔當成出場訊號。
+    """
+    import pandas as pd
+
+    from stock_strategies.kline_report import _stop_loss
+
+    hist = pd.DataFrame({"low": [95.0, 96.0], "close": [100.0, 100.0]})
+    ma5 = pd.Series([98.0, 98.0])
+    ma10 = pd.Series([94.0, 94.0])
+    rec = _stop_loss(hist, 1, {"position": "高檔"}, ma5, ma10, lows=[])
+    assert rec["recommended"] == "MA10法"
+    assert rec["price"] == 94.0
+    assert "MA5" in rec["reason"]              # 仍說明為什麼不用 MA5
+    assert "MA5法" in [a["method"] for a in rec["alternatives"]]   # 五法照列

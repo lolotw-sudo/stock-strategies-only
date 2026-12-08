@@ -473,7 +473,7 @@
       return s + "</div>";
     }
 
-    var s = '<div class="card"><h2>第十章判讀　<span class="sub">參數規格章，與前面各章衝突時以本章為準</span></h2>';
+    var s = '<div class="card"><h2>第十章判讀　<span class="sub">參數規格章＋第十二章波段節奏（4–8 週）</span></h2>';
 
     // 【結構】
     s += '<div class="chk"><div class="mk">' + (st.can_long ? "✅" : "❌") + '</div>' +
@@ -504,10 +504,31 @@
          (stop.applicable ? " " + esc(stop.price) + "　風險 " + esc(stop.risk_pct) + "%" : "（不適用）") + "</div>" +
          '<div class="dt">' + esc(stop.detail) + "</div></div>";
 
+    // 【波段尺度】12-1 目標／12-2 停損下限／12-3 部位
+    if (stop.atr_pct != null) {
+      s += '<div class="chk"><div class="mk">·</div>' +
+           '<div class="r">日均振幅 ' + esc(stop.atr_pct) + '%　→ 停損至少要放 ' + esc(stop.min_pct) + '%</div>' +
+           '<div class="dt">12-2：停損距離小於 1.5×日均振幅，會被雜訊掃掉而不是被趨勢打掉。' +
+           (stop.widened
+             ? '本檔訊號K低點 ' + esc(stop.bar_low) + ' 太近，已依此放寬。'
+             : '本檔訊號K低點已夠寬，不需放寬。') +
+           '　12-3：部位縮到標準的 ' + esc(stop.position_factor) + ' 倍，總風險才不變。</div></div>';
+    }
+    if (ch.swing_target) {
+      s += '<div class="chk"><div class="mk">·</div>' +
+           '<div class="r">波段目標 ' + esc(ch.swing_target.price) + '（' + esc(ch.swing_target.label) + '）</div>' +
+           '<div class="dt">12-1：波段節奏的目標是 25%～50%' +
+           (ch.swing_target.estimated ? '；上方 60 日窗口內沒有落在這區間的前波高，故取 +25% 下限推估' : '') +
+           '。上方第一道壓力是分批停利的第一關，不是目標。</div></div>';
+    }
+
     // 【結論】
     var go = ch.conclusion === "可考慮進場";
     s += '<div class="verdict ' + (go ? "go" : "no") + '">' + esc(ch.conclusion) + "</div>";
-    s += '<div class="cost-note">' + esc(ch.basis) + "。10-3②：移動停利要等浮動獲利 ≥1R 才啟用，進場當下不得改用前波低點法或型態法。</div>";
+    s += '<div class="cost-note">' + esc(ch.basis) +
+         "。10-3②：移動停利要等浮動獲利 ≥1R 才啟用，進場當下不得改用前波低點法或型態法。" +
+         "12-4：想放寬停損前先問「如果我現在空手，用這個價格、這個停損，我會買嗎？」——不會，就只是在找理由不認賠；" +
+         "同一筆交易移動停損超過一次就是警訊。</div>";
     return s + "</div>";
   }
 

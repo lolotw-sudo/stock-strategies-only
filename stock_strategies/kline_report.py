@@ -513,8 +513,8 @@ def _stop_loss(hist: pd.DataFrame, li: int, snapshot: dict, ma5: pd.Series, ma10
 
     position = snapshot.get("position", "")
     if position == "高檔":
-        rec = idx_by_method["MA5法"]
-        reason = "高檔部位，用最緊的MA5法保護獲利，跌破立即出場"
+        rec = idx_by_method["MA10法"]
+        reason = "波段節奏（12-1）：高檔也用中期MA10法；MA5法是手冊 7-5 標的短線尺度，太緊會被雜訊掃掉"
     elif position == "低檔":
         rec = idx_by_method["前波低點法"]
         reason = "低檔剛止跌，給較大空間確認打底，用前波低點法"
@@ -953,13 +953,22 @@ def _build_verdict(
                         f"濾網 {ch['passed']}/{ch['total']}"
                         + (f"（未過：{blocked}）" if blocked else "") + "。",
             "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。"
-                  + (f"初始停損只能用訊號K最低點 {ch['stop']['price']:g}（風險 {ch['stop']['risk_pct']:.1f}%），"
-                     "不得在進場當下改用前波低點法或型態法。" if ch["signal"]["long"] else ""),
-            "levels": ([{"label": "初始停損（訊號K最低點）", "value": ch["stop"]["price"],
-                         "note": f"風險 {ch['stop']['risk_pct']:.1f}%"}] if ch["signal"]["long"] else [])
+                  + (f"初始停損 {ch['stop']['price']:g}（訊號K低點 {ch['stop']['bar_low']:g} 與"
+                     f" 1.5×日均振幅 {ch['stop']['min_pct']:.1f}% 取寬，風險 {ch['stop']['risk_pct']:.1f}%，"
+                     f"部位縮到標準的 {ch['stop']['position_factor']:.2f} 倍）。"
+                     "進場當下不得改用前波低點法或型態法，之後也不逐日調整。"
+                     if ch["signal"]["long"] else ""),
+            "levels": ([{"label": "初始停損（訊號K低點／1.5×振幅取寬）", "value": ch["stop"]["price"],
+                         "note": f"風險 {ch['stop']['risk_pct']:.1f}%"
+                                 + ("，已依 12-2 放寬" if ch["stop"]["widened"] else "")}]
+                       if ch["signal"]["long"] else [])
+                     + ([{"label": f"波段目標（{ch['swing_target']['label']}）",
+                          "value": ch["swing_target"]["price"],
+                          "note": f"距現價 +{(ch['swing_target']['price'] / close - 1) * 100:.1f}%"}]
+                        if ch.get("swing_target") else [])
                      + ([{"label": f"第一道壓力（{ch['resistance']['label']}）",
                           "value": ch["resistance"]["price"],
-                          "note": f"距現價 +{(ch['resistance']['price'] / close - 1) * 100:.1f}%"}]
+                          "note": f"距現價 +{(ch['resistance']['price'] / close - 1) * 100:.1f}%，分批停利第一關"}]
                         if ch["resistance"] else []),
             "watch_for": (f"等{ch['wait']} 再重新評估。" if ch["wait"]
                           else "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"),
@@ -1109,13 +1118,25 @@ CH10_PIVOT_K = 3              # 10-1　高（低）於「前3日與後3日」才
 CH10_MIN_GAP = 3              # 10-1　相鄰擺動點間隔須 ≥3 日，否則高點取較高者、低點取較低者
 CH10_RECENT_N = 3             # 10-2　取最近三個擺動高／低
 CH10_MAJOR_N = 4              # 10-2　大級別覆核看最近 4 個已收完月份的高點
-CH10_STOP_MAX_PCT = 0.05      # 10-3③ 停損距離上限，超過即訊號作廢
+CH10_STOP_MAX_PCT = 0.15      # 10-3③＋12-2　停損距離上限（波段節奏放寬到 15%），超過即訊號作廢
 CH10_RR_GOOD = 2.0            # 10-4　濾網二：風報比 ≥2.0 良好
 CH10_RR_MIN = 1.5             # 10-4　濾網二：<1.5 不進場
 CH10_VOL_MULT = 1.0           # 10-4　濾網三：訊號K量 ≥ 前5日均量 ×1.0
 CH10_DRYUP_DAYS = 3           # 10-4　濾網三：連續三日價漲量縮即不通過
 CH10_BIAS_MAX = 0.08          # 10-4　濾網四：對 MA20 乖離 >+8% 不進場
 CH10_LEG_MAX = 5              # 10-4　濾網四：連續上漲 ≥5 日不進場，等回檔
+
+# ── 第十二章（v2.3）交易節奏與停損尺度：本看板採「波段（4–8 週）」節奏 ──
+# 使用者決定：看什麼與檢查頻率維持日線／每日（手冊 12-1 波段欄允許日線收盤），
+# 其餘三項（停損、目標、部位）全部改用波段尺度。
+SWING_ATR_DAYS = 5            # 12-2　日均振幅＝近 5 日（最高−最低）÷收盤 的平均
+#   手冊允許 5–10 日；取 5 日才能重現 12-2 自己的案例：國巨 2327 於 2026-12-07
+#   近 5 日均振幅 8.08%（手冊寫「約 8%」）→ 停損至少 12.1%（手冊寫「至少 12%」）。
+#   取 10 日會算出 6.4%／9.7%，比手冊鬆，高振幅股又會被雜訊掃掉。
+SWING_STOP_ATR_MULT = 1.5     # 12-2　初始停損距離 ≥ 1.5 倍日均振幅（太窄必被雜訊掃掉）
+SWING_TARGET_MIN = 0.25       # 12-1　波段目標區間 25%～50%
+SWING_TARGET_MAX = 0.50
+SWING_POS_REF_STOP = 0.05     # 12-3　部位基準：停損 5% 為標準部位，停損放寬幾倍、部位縮幾分之一
 
 
 def _ch10_thin(pivots: list, keep_higher: bool) -> list:
@@ -1254,8 +1275,30 @@ def _ch10_first_resistance(close: float, ma60v: float | None,
     return {"price": price, "label": label}
 
 
+def _daily_range_pct(hist: pd.DataFrame, li: int) -> float:
+    """12-2　日均振幅：近 SWING_ATR_DAYS（5）日（最高−最低）÷收盤 的平均。"""
+    s = hist.iloc[max(0, li - SWING_ATR_DAYS + 1): li + 1]
+    if not len(s):
+        return 0.0
+    return float(((s["high"] - s["low"]) / s["close"]).mean())
+
+
+def _swing_target(close: float, confirmed_highs: list) -> dict:
+    """12-1　波段目標（25%～50%）：取落在這區間內最近的前波高；區間內沒有就用 +25% 推估。"""
+    lo = close * (1 + SWING_TARGET_MIN)
+    hi = close * (1 + SWING_TARGET_MAX)
+    cands = [p for p in confirmed_highs if lo <= p[2] <= hi]
+    if cands:
+        p = min(cands, key=lambda x: x[2])
+        return {"price": round(float(p[2]), 2),
+                "label": f"{pd.Timestamp(p[1]).strftime('%m/%d')} 前波高",
+                "estimated": False}
+    return {"price": round(lo, 2), "label": "+25% 推估", "estimated": True}
+
+
 def _ch10_filters(hist: pd.DataFrame, li: int, close: float, structure: dict,
-                  resistance: dict | None, stop_price: float, bias_ma20: float) -> list:
+                  resistance: dict | None, stop_price: float, bias_ma20: float,
+                  swing_target: dict | None = None) -> list:
     """10-4　前提濾網四項，須全數通過，缺一即不進場。"""
     # 一　結構
     maj = structure["major"]
@@ -1263,19 +1306,28 @@ def _ch10_filters(hist: pd.DataFrame, li: int, close: float, structure: dict,
           "detail": f"定性：{structure['qualified']}——{structure['detail']}；"
                     f"大級別覆核{'通過' if maj['pass'] else '未通過'}（{maj['detail']}）"}
 
-    # 二　風報比
+    # 二　風報比（12-1：波段節奏用波段目標算，不是用近在眼前的第一道壓力）
     risk = close - stop_price
-    if resistance and risk > 0:
-        rr = (resistance["price"] - close) / risk
+    tgt = swing_target
+    if tgt and risk > 0:
+        rr = (tgt["price"] - close) / risk
+        # 10-4 濾網二第二段（v2.5）：第一道壓力距進場價須 ≥ 1R，否則波段目標只是紙上數字
+        first_gap = (resistance["price"] - close) if resistance else 0.0
+        first_ok = bool(resistance and first_gap >= risk)
         verdict = "良好" if rr >= CH10_RR_GOOD else "勉強可，部位減半" if rr >= CH10_RR_MIN else "不進場"
-        f2 = {"name": "風報比", "pass": rr >= CH10_RR_MIN, "value": round(rr, 2),
-              "detail": f"第一道壓力{resistance['label']} {resistance['price']:g}；"
-                        f"({resistance['price']:g}−{close:g})÷({close:g}−{stop_price:g})＝{rr:.2f} → {verdict}"}
+        f2 = {"name": "風報比", "pass": bool(rr >= CH10_RR_MIN and first_ok), "value": round(rr, 2),
+              "detail": f"波段目標{tgt['label']} {tgt['price']:g}；"
+                        f"({tgt['price']:g}−{close:g})÷({close:g}−{stop_price:g})＝{rr:.2f} → {verdict}"
+                        + (f"；第一道壓力{resistance['label']} {resistance['price']:g} 只差 {first_gap:.2f} 元，"
+                           f"不足 1R（{risk:.2f} 元），走不到就先撞牆"
+                           if resistance and not first_ok else
+                           f"；第一道壓力{resistance['label']} {resistance['price']:g} 已過 1R"
+                           if resistance else
+                           "；上方找不到可辨識的第一道壓力")}
     else:
         f2 = {"name": "風報比", "pass": False, "value": None,
-              "detail": ("上方找不到可辨識的壓力（季線／前波高／回撤位／整數關卡皆不在現價之上），無法計算風報比"
-                         if not resistance else
-                         f"當日最低點等於收盤 {close:g}，停損距離為零，風報比無定義")}
+              "detail": (f"當日停損距離為零（收盤 {close:g} 等於停損價），風報比無定義"
+                         if risk <= 0 else "無法推出波段目標，風報比無定義")}
 
     # 三　量能
     v = float(hist["volume"].iloc[li])
@@ -1312,22 +1364,40 @@ def _chapter10(hist: pd.DataFrame, li: int, close: float, ma5v: float | None,
     structure = _ch10_structure(hist, li, close)
     signal = _ch10_signal(hist, li, ma5v, close)
 
-    # 10-3①　初始停損唯一方法＝訊號K最低點；禁止在進場當下使用前波低點法／型態法
-    stop_price = float(hist["low"].iloc[li])
-    risk_pct = round((close - stop_price) / close * 100, 2) if close else 0.0
+    # 10-3①＋12-2　初始停損：以訊號K最低點為起點，距離不得小於 1.5×日均振幅（兩者取寬）
+    bar_low = float(hist["low"].iloc[li])
+    atr_pct = _daily_range_pct(hist, li)
+    min_dist = SWING_STOP_ATR_MULT * atr_pct * close
+    dist = max(close - bar_low, min_dist)
+    stop_price = close - dist
+    widened = dist > (close - bar_low) + 1e-9
+    risk_pct = round(dist / close * 100, 2) if close else 0.0
     stop_void = risk_pct > CH10_STOP_MAX_PCT * 100
+    pos_factor = min(1.0, SWING_POS_REF_STOP / (risk_pct / 100)) if risk_pct > 0 else 1.0
     stop = {"price": round(stop_price, 2), "risk_pct": risk_pct, "void": bool(stop_void),
             "applicable": bool(signal["long"]),
-            "detail": (f"訊號K最低點 {stop_price:g}，風險 {risk_pct:.1f}%"
+            "bar_low": round(bar_low, 2),
+            "atr_pct": round(atr_pct * 100, 2),
+            "min_pct": round(min_dist / close * 100, 2) if close else 0.0,
+            "widened": bool(widened),
+            "position_factor": round(pos_factor, 2),
+            "detail": (f"訊號K最低點 {bar_low:g}"
+                       + (f"（距現價僅 {(close - bar_low) / close * 100:.1f}%，小於 1.5×日均振幅"
+                          f"（{min_dist / close * 100:.1f}%），依 12-2 放寬到 {stop_price:.2f}）" if widened else "")
+                       + f"，風險 {risk_pct:.1f}%"
                        + (f"——超過 {CH10_STOP_MAX_PCT * 100:.0f}% 上限，訊號作廢不進場，等下一根"
-                          if stop_void else "（收盤跌破即出場，不看盤中）"))
+                          if stop_void else
+                          f"（收盤跌破即出場，不看盤中；部位縮到標準的 {pos_factor:.2f} 倍，總風險才不變）"))
                       if signal["long"] else
-                      f"今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 {stop_price:g}）"}
+                      f"今日非訊號K，沒有初始停損可設（若成立停損會落在 {stop_price:.2f}，風險 {risk_pct:.1f}%）"}
 
-    # confirmed_* 是內部用的原始 pivot（含 Timestamp，不可序列化），取完壓力就移除
-    resistance = _ch10_first_resistance(close, ma60v, structure.pop("confirmed_highs"), fib)
+    # confirmed_* 是內部用的原始 pivot（含 Timestamp，不可序列化），取完壓力與目標就移除
+    highs_raw = structure.pop("confirmed_highs")
+    resistance = _ch10_first_resistance(close, ma60v, highs_raw, fib)
+    swing_target = _swing_target(close, highs_raw)
     structure.pop("confirmed_lows", None)
-    filters = _ch10_filters(hist, li, close, structure, resistance, stop_price, bias_ma20)
+    filters = _ch10_filters(hist, li, close, structure, resistance, stop_price,
+                            bias_ma20, swing_target)
     passed = sum(1 for f in filters if f["pass"])
 
     # 10-5　結論：措辭禁令——濾網未全過時不得輸出「可考慮進場」
@@ -1355,9 +1425,11 @@ def _chapter10(hist: pd.DataFrame, li: int, close: float, ma5v: float | None,
         "total": len(filters),
         "stop": stop,
         "resistance": resistance,
+        "swing_target": swing_target,
         "conclusion": conclusion,
         "wait": wait,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準",
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄",
     }
 
 
