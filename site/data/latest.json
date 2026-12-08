@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-08T04:00:19.521526+08:00",
-  "generated_at_display": "2026-12-08 04:00（台北時間）",
+  "generated_at": "2026-12-08T10:27:49.802012+08:00",
+  "generated_at_display": "2026-12-08 10:27（台北時間）",
   "market": {
     "bullish": false,
     "close": 38886.28,
-    "ma20": 40445.866500000004,
+    "ma20": 40445.8665,
     "note": "▼ 加權 38886 跌破 20 日線 (-3.9%)，BUY 全數降為 WATCH"
   },
-  "night_note": "⚪ 昨晚夜盤 +0.04%（平盤・中性），方向中性",
+  "night_note": "🟠 昨晚夜盤 -0.97%（小跌・逆風），BUY 保留但標逆風、留意開盤承壓",
   "watchlist_count": 14,
   "strategies": [
     {
       "id": "kline-chu",
       "name": "朱家泓K線策略（狀態分流版）",
-      "description": "純技術分析策略，依《K線訊號判讀手冊》v2.1：先判斷個股處境（創新高／多頭行進／反彈確立／打底中／空頭續跌五態，另有乖離>20%的過熱旗標），再套對應檢查表決定燈號——多頭系走 7-1 續漲拉回買點與 7-3 創新高四關，打底系走 5-2-0 搶反彈四問，空頭續跌一律不進場；跌破月線發出賣出訊號。不強制基本面過門檻。",
+      "description": "純技術分析策略，依《K線訊號判讀手冊》v2.5：先判斷個股處境（創新高／多頭行進／反彈確立／打底中／空頭續跌五態，另有乖離>20%的過熱旗標），再套對應檢查表決定燈號——多頭系走 7-1 續漲拉回買點與 7-3 創新高四關，打底系走 5-2-0 搶反彈四問，空頭續跌一律不進場；跌破月線發出賣出訊號。節奏採第十二章的「波段（4–8 週）」：初始停損取訊號K低點與 1.5×日均振幅的較寬者、上限 15%，目標為波段目標 25–50%，停損放寬則部位相應縮小；資訊仍看日線收盤、每日更新，但停損不逐日調整。不強制基本面過門檻。",
       "summary": {
         "total": 14,
         "sell": 8,
@@ -26,14 +26,14 @@
         {
           "stock_id": "2327",
           "name": "國巨",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（364.30），持有者出場訊號",
             "基本面未過門檻"
           ],
           "action": "SELL",
-          "signal_score": 54.6,
+          "signal_score": 56.1,
           "components": {
             "fundamental_pass": false,
             "eps_min": 26.9,
@@ -43,8 +43,8 @@
               "KD黃金交叉",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.387,
-            "backtest_samples": 75,
+            "backtest_winrate": 0.438,
+            "backtest_samples": 73,
             "volume_patterns": [
               "縮量柱",
               "平量柱"
@@ -76,33 +76,33 @@
             "above_ma60": false
           },
           "entry_price": 360.5,
-          "stop_loss_price": 331.66,
-          "target_price": 396.55,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 317.24,
+          "target_price": 468.65,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2330",
           "name": "台積電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（2217.50），持有者出場訊號"
           ],
           "action": "SELL",
-          "signal_score": 48.4,
+          "signal_score": 47.2,
           "components": {
             "fundamental_pass": true,
             "eps_min": 32.34,
-            "roe_min": 23.97,
+            "roe_min": 26.0,
             "tech_score": 27,
             "tech_signals": [
               "MACD多頭",
               "長黑K"
             ],
-            "backtest_winrate": 0.739,
-            "backtest_samples": 211,
+            "backtest_winrate": 0.7,
+            "backtest_samples": 210,
             "volume_patterns": [],
             "volume_details": {},
             "volume_bonus": 0,
@@ -128,83 +128,32 @@
             "above_ma60": false
           },
           "entry_price": 2140.0,
-          "stop_loss_price": 1968.8,
-          "target_price": 2354.0,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
-        },
-        {
-          "stock_id": "2454",
-          "name": "聯發科",
-          "date": "2026-12-07",
-          "strategy_id": "kline-chu",
-          "risk_notes": [
-            "跌破月線 MA20（3842.50），持有者出場訊號"
-          ],
-          "action": "SELL",
-          "signal_score": 44.4,
-          "components": {
-            "fundamental_pass": true,
-            "eps_min": 48.51,
-            "roe_min": 22.05,
-            "tech_score": 35,
-            "tech_signals": [
-              "MACD多頭"
-            ],
-            "backtest_winrate": 0.448,
-            "backtest_samples": 181,
-            "volume_patterns": [],
-            "volume_details": {},
-            "volume_bonus": 0,
-            "volume_verdict": "量能平淡，無特殊訊號",
-            "kline_domain": {
-              "buyer_pct": 55.8,
-              "seller_pct": 44.2,
-              "type": "拉鋸"
-            },
-            "kline_position": "低檔",
-            "kline_verdict": "收盤價領域拉鋸（買方56% / 賣方44%），無明顯K線訊號，位置：低檔第11天。",
-            "kline_warnings": [],
-            "action_reason": "跌破月線 MA20 3842.50",
-            "regime": "多頭行進",
-            "regime_hot": false
-          },
-          "trend": {
-            "chg_5d": -6.76,
-            "chg_20d": 0.0,
-            "vol_ratio": 0.81,
-            "pct_from_high": -32.0,
-            "above_ma20": false,
-            "above_ma60": false
-          },
-          "entry_price": 3725.0,
-          "stop_loss_price": 3427.0,
-          "target_price": 4097.5,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 1883.2,
+          "target_price": 2782.0,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2308",
           "name": "台達電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（1126.50），持有者出場訊號"
           ],
           "action": "SELL",
-          "signal_score": 43.6,
+          "signal_score": 46.1,
           "components": {
             "fundamental_pass": true,
             "eps_min": 12.86,
-            "roe_min": 19.19,
+            "roe_min": 21.56,
             "tech_score": 27,
             "tech_signals": [
               "MACD多頭",
               "長黑K"
             ],
-            "backtest_winrate": 0.581,
+            "backtest_winrate": 0.664,
             "backtest_samples": 217,
             "volume_patterns": [],
             "volume_details": {},
@@ -231,22 +180,73 @@
             "above_ma60": false
           },
           "entry_price": 1080.0,
-          "stop_loss_price": 993.6,
-          "target_price": 1188.0,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 950.4,
+          "target_price": 1404.0,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
+        },
+        {
+          "stock_id": "2454",
+          "name": "聯發科",
+          "date": "2026-12-08",
+          "strategy_id": "kline-chu",
+          "risk_notes": [
+            "跌破月線 MA20（3842.50），持有者出場訊號"
+          ],
+          "action": "SELL",
+          "signal_score": 45.4,
+          "components": {
+            "fundamental_pass": true,
+            "eps_min": 48.51,
+            "roe_min": 22.05,
+            "tech_score": 35,
+            "tech_signals": [
+              "MACD多頭"
+            ],
+            "backtest_winrate": 0.481,
+            "backtest_samples": 181,
+            "volume_patterns": [],
+            "volume_details": {},
+            "volume_bonus": 0,
+            "volume_verdict": "量能平淡，無特殊訊號",
+            "kline_domain": {
+              "buyer_pct": 55.8,
+              "seller_pct": 44.2,
+              "type": "拉鋸"
+            },
+            "kline_position": "低檔",
+            "kline_verdict": "收盤價領域拉鋸（買方56% / 賣方44%），無明顯K線訊號，位置：低檔第11天。",
+            "kline_warnings": [],
+            "action_reason": "跌破月線 MA20 3842.50",
+            "regime": "多頭行進",
+            "regime_hot": false
+          },
+          "trend": {
+            "chg_5d": -6.76,
+            "chg_20d": 0.0,
+            "vol_ratio": 0.81,
+            "pct_from_high": -32.0,
+            "above_ma20": false,
+            "above_ma60": false
+          },
+          "entry_price": 3725.0,
+          "stop_loss_price": 3278.0,
+          "target_price": 4842.5,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2059",
           "name": "川湖",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（7071.75），持有者出場訊號"
           ],
           "action": "SELL",
-          "signal_score": 40.8,
+          "signal_score": 40.3,
           "components": {
             "fundamental_pass": true,
             "eps_min": 28.38,
@@ -256,7 +256,7 @@
               "MACD多頭",
               "長黑K"
             ],
-            "backtest_winrate": 0.485,
+            "backtest_winrate": 0.471,
             "backtest_samples": 206,
             "volume_patterns": [
               "平量柱"
@@ -287,16 +287,16 @@
             "above_ma60": false
           },
           "entry_price": 6555.0,
-          "stop_loss_price": 6030.6,
-          "target_price": 7210.5,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 5768.4,
+          "target_price": 8521.5,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "0050",
           "name": "元大台灣50",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（95.16），持有者出場訊號",
@@ -304,7 +304,7 @@
             "偵測到放量滯漲，高檔爆量疑似出貨"
           ],
           "action": "SELL",
-          "signal_score": 35.7,
+          "signal_score": 34.8,
           "components": {
             "fundamental_pass": false,
             "eps_min": null,
@@ -314,8 +314,8 @@
               "MACD多頭",
               "長黑K"
             ],
-            "backtest_winrate": 0.718,
-            "backtest_samples": 103,
+            "backtest_winrate": 0.686,
+            "backtest_samples": 102,
             "volume_patterns": [
               "倍量柱",
               "放量滯漲"
@@ -347,86 +347,33 @@
             "above_ma60": false
           },
           "entry_price": 91.65,
-          "stop_loss_price": 84.32,
-          "target_price": 100.82,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
-        },
-        {
-          "stock_id": "00631L",
-          "name": "元大50正2",
-          "date": "2026-12-07",
-          "strategy_id": "kline-chu",
-          "risk_notes": [
-            "跌破月線 MA20（27.12），持有者出場訊號",
-            "基本面未過門檻"
-          ],
-          "action": "SELL",
-          "signal_score": 34.5,
-          "components": {
-            "fundamental_pass": false,
-            "eps_min": null,
-            "roe_min": null,
-            "tech_score": 27,
-            "tech_signals": [
-              "MACD多頭",
-              "長黑K"
-            ],
-            "backtest_winrate": 0.476,
-            "backtest_samples": 21,
-            "volume_patterns": [],
-            "volume_details": {},
-            "volume_bonus": 0,
-            "volume_verdict": "量能平淡，無特殊訊號",
-            "kline_domain": {
-              "buyer_pct": 0.0,
-              "seller_pct": 100.0,
-              "type": "強勢賣壓"
-            },
-            "kline_position": "低檔",
-            "kline_verdict": "收盤價領域強勢賣壓（買方0% / 賣方100%），訊號：長黑K，位置：低檔第11天。",
-            "kline_warnings": [],
-            "action_reason": "跌破月線 MA20 27.12",
-            "regime": "打底中",
-            "regime_hot": false
-          },
-          "trend": {
-            "chg_5d": -10.93,
-            "chg_20d": -14.53,
-            "vol_ratio": 0.83,
-            "pct_from_high": -41.1,
-            "above_ma20": false,
-            "above_ma60": false
-          },
-          "entry_price": 24.7,
-          "stop_loss_price": 22.72,
-          "target_price": 27.17,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 80.65,
+          "target_price": 119.15,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2408",
           "name": "南亞科",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "跌破月線 MA20（334.73），持有者出場訊號",
             "基本面未過門檻"
           ],
           "action": "SELL",
-          "signal_score": 33.2,
+          "signal_score": 33.6,
           "components": {
             "fundamental_pass": false,
             "eps_min": -2.4,
-            "roe_min": -4.46,
+            "roe_min": -4.31,
             "tech_score": 31,
             "tech_signals": [
               "MACD多頭"
             ],
-            "backtest_winrate": 0.355,
-            "backtest_samples": 217,
+            "backtest_winrate": 0.367,
+            "backtest_samples": 215,
             "volume_patterns": [],
             "volume_details": {},
             "volume_bonus": 0,
@@ -452,23 +399,131 @@
             "above_ma60": false
           },
           "entry_price": 334.0,
-          "stop_loss_price": 307.28,
-          "target_price": 367.4,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 293.92,
+          "target_price": 434.2,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
+        },
+        {
+          "stock_id": "00631L",
+          "name": "元大50正2",
+          "date": "2026-12-08",
+          "strategy_id": "kline-chu",
+          "risk_notes": [
+            "跌破月線 MA20（27.12），持有者出場訊號",
+            "基本面未過門檻"
+          ],
+          "action": "SELL",
+          "signal_score": 23.2,
+          "components": {
+            "fundamental_pass": false,
+            "eps_min": null,
+            "roe_min": null,
+            "tech_score": 27,
+            "tech_signals": [
+              "MACD多頭",
+              "長黑K"
+            ],
+            "backtest_winrate": 0.1,
+            "backtest_samples": 20,
+            "volume_patterns": [],
+            "volume_details": {},
+            "volume_bonus": 0,
+            "volume_verdict": "量能平淡，無特殊訊號",
+            "kline_domain": {
+              "buyer_pct": 0.0,
+              "seller_pct": 100.0,
+              "type": "強勢賣壓"
+            },
+            "kline_position": "低檔",
+            "kline_verdict": "收盤價領域強勢賣壓（買方0% / 賣方100%），訊號：長黑K，位置：低檔第11天。",
+            "kline_warnings": [],
+            "action_reason": "跌破月線 MA20 27.12",
+            "regime": "打底中",
+            "regime_hot": false
+          },
+          "trend": {
+            "chg_5d": -10.93,
+            "chg_20d": -14.53,
+            "vol_ratio": 0.83,
+            "pct_from_high": -41.1,
+            "above_ma20": false,
+            "above_ma60": false
+          },
+          "entry_price": 24.7,
+          "stop_loss_price": 21.74,
+          "target_price": 32.11,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
+        },
+        {
+          "stock_id": "5274",
+          "name": "信驊",
+          "date": "2026-12-08",
+          "strategy_id": "kline-chu",
+          "risk_notes": [
+            "5-2-0 搶反彈四問未過：④有沒有過高——收盤10955.00尚未突破近20日內任一轉折高",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
+          ],
+          "action": "WATCH",
+          "signal_score": 60.2,
+          "components": {
+            "fundamental_pass": true,
+            "eps_min": 26.66,
+            "roe_min": 26.25,
+            "tech_score": 54,
+            "tech_signals": [
+              "KD黃金交叉",
+              "MACD多頭",
+              "長黑K"
+            ],
+            "backtest_winrate": 0.595,
+            "backtest_samples": 190,
+            "volume_patterns": [],
+            "volume_details": {},
+            "volume_bonus": 0,
+            "volume_verdict": "量能平淡，無特殊訊號",
+            "kline_domain": {
+              "buyer_pct": 3.4,
+              "seller_pct": 96.6,
+              "type": "強勢賣壓"
+            },
+            "kline_position": "低檔",
+            "kline_verdict": "收盤價領域強勢賣壓（買方3% / 賣方97%），訊號：長黑K，位置：低檔第10天。",
+            "kline_warnings": [],
+            "action_reason": "打底中：5-2-0 搶反彈四問3/4通過",
+            "regime": "打底中",
+            "regime_hot": false
+          },
+          "trend": {
+            "chg_5d": 3.74,
+            "chg_20d": -6.37,
+            "vol_ratio": 1.16,
+            "pct_from_high": -49.7,
+            "above_ma20": true,
+            "above_ma60": false
+          },
+          "entry_price": 10955.0,
+          "stop_loss_price": 9640.4,
+          "target_price": 14241.5,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2498",
           "name": "宏達電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "5-2-0 搶反彈四問未過：④有沒有過高——收盤33.85尚未突破近20日內任一轉折高",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
-          "signal_score": 57.8,
+          "signal_score": 55.7,
           "components": {
             "fundamental_pass": false,
             "eps_min": -4.11,
@@ -478,7 +533,7 @@
               "KD黃金交叉",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.455,
+            "backtest_winrate": 0.384,
             "backtest_samples": 198,
             "volume_patterns": [
               "縮量柱"
@@ -509,87 +564,35 @@
             "above_ma60": false
           },
           "entry_price": 33.85,
-          "stop_loss_price": 31.14,
-          "target_price": 37.24,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
-        },
-        {
-          "stock_id": "5274",
-          "name": "信驊",
-          "date": "2026-12-07",
-          "strategy_id": "kline-chu",
-          "risk_notes": [
-            "5-2-0 搶反彈四問未過：④有沒有過高——收盤10955.00尚未突破近20日內任一轉折高"
-          ],
-          "action": "WATCH",
-          "signal_score": 57.2,
-          "components": {
-            "fundamental_pass": true,
-            "eps_min": 26.66,
-            "roe_min": 26.25,
-            "tech_score": 54,
-            "tech_signals": [
-              "KD黃金交叉",
-              "MACD多頭",
-              "長黑K"
-            ],
-            "backtest_winrate": 0.495,
-            "backtest_samples": 190,
-            "volume_patterns": [],
-            "volume_details": {},
-            "volume_bonus": 0,
-            "volume_verdict": "量能平淡，無特殊訊號",
-            "kline_domain": {
-              "buyer_pct": 3.4,
-              "seller_pct": 96.6,
-              "type": "強勢賣壓"
-            },
-            "kline_position": "低檔",
-            "kline_verdict": "收盤價領域強勢賣壓（買方3% / 賣方97%），訊號：長黑K，位置：低檔第10天。",
-            "kline_warnings": [],
-            "action_reason": "打底中：5-2-0 搶反彈四問3/4通過",
-            "regime": "打底中",
-            "regime_hot": false
-          },
-          "trend": {
-            "chg_5d": 3.74,
-            "chg_20d": -6.37,
-            "vol_ratio": 1.16,
-            "pct_from_high": -49.7,
-            "above_ma20": true,
-            "above_ma60": false
-          },
-          "entry_price": 10955.0,
-          "stop_loss_price": 10078.6,
-          "target_price": 12050.5,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 29.79,
+          "target_price": 44.01,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2603",
           "name": "長榮",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "5-2-0 搶反彈四問未過：①有沒有急跌——近20日最大回檔13.0%（264.5→230.0），門檻15%",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
-          "signal_score": 50.6,
+          "signal_score": 50.0,
           "components": {
             "fundamental_pass": false,
             "eps_min": 16.7,
-            "roe_min": 8.92,
+            "roe_min": 9.38,
             "tech_score": 55,
             "tech_signals": [
               "均線多頭",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.455,
-            "backtest_samples": 198,
+            "backtest_winrate": 0.433,
+            "backtest_samples": 187,
             "volume_patterns": [
               "縮量柱",
               "低量柱"
@@ -621,25 +624,26 @@
             "above_ma60": true
           },
           "entry_price": 260.0,
-          "stop_loss_price": 239.2,
-          "target_price": 286.0,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 228.8,
+          "target_price": 338.0,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "7765",
           "name": "中華資安",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "對MA20乖離 +28.2% 已過熱（>20%），手冊 7-5：此處該談停利與減碼，不是進場",
             "基本面未過門檻",
             "偵測到放量滯漲，高檔爆量疑似出貨",
-            "假突破（破前高收回，賣方領域91%）"
+            "假突破（破前高收回，賣方領域91%）",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
-          "signal_score": 31.9,
+          "signal_score": 31.2,
           "components": {
             "fundamental_pass": false,
             "eps_min": 7.8,
@@ -649,8 +653,8 @@
               "均線多頭",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.529,
-            "backtest_samples": 157,
+            "backtest_winrate": 0.507,
+            "backtest_samples": 152,
             "volume_patterns": [
               "倍量柱",
               "梯量柱",
@@ -686,34 +690,34 @@
             "above_ma60": true
           },
           "entry_price": 384.5,
-          "stop_loss_price": 353.74,
-          "target_price": 422.95,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 338.36,
+          "target_price": 499.85,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "2317",
           "name": "鴻海",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "已在月線下方 2 日",
             "基本面未過門檻"
           ],
           "action": "SKIP",
-          "signal_score": 30.2,
+          "signal_score": 26.6,
           "components": {
             "fundamental_pass": false,
             "eps_min": 10.25,
-            "roe_min": 8.07,
+            "roe_min": 8.65,
             "tech_score": 27,
             "tech_signals": [
               "MACD多頭",
               "長黑K"
             ],
-            "backtest_winrate": 0.333,
-            "backtest_samples": 63,
+            "backtest_winrate": 0.214,
+            "backtest_samples": 56,
             "volume_patterns": [],
             "volume_details": {},
             "volume_bonus": 0,
@@ -739,16 +743,16 @@
             "above_ma60": false
           },
           "entry_price": 214.0,
-          "stop_loss_price": 196.88,
-          "target_price": 235.4,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+          "stop_loss_price": 188.32,
+          "target_price": 278.2,
+          "risk_reward_ratio": 2.5,
+          "position_size_pct": 16.7,
+          "entry_rule": "明日以開盤價進場，停損 -12% / 停利 +30%（下方參考價為今日收盤）"
         },
         {
           "stock_id": "6669",
           "name": "緯穎",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "價格資料不足"
@@ -773,15 +777,17 @@
         {
           "stock_id": "2330",
           "name": "台積電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
-          "risk_notes": [],
+          "risk_notes": [
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
+          ],
           "action": "WATCH",
           "signal_score": 70.1,
           "components": {
             "fundamental_pass": true,
             "eps_min": 32.34,
-            "roe_min": 23.97,
+            "roe_min": 26.0,
             "tech_score": 35,
             "tech_signals": [
               "MACD多頭"
@@ -819,11 +825,12 @@
         {
           "stock_id": "5274",
           "name": "信驊",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 50% 低於五成",
-            "大盤跌破月線，自動降為 WATCH"
+            "大盤跌破月線，自動降為 WATCH",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 68.4,
@@ -869,15 +876,17 @@
         {
           "stock_id": "2308",
           "name": "台達電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
-          "risk_notes": [],
+          "risk_notes": [
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
+          ],
           "action": "WATCH",
           "signal_score": 63.7,
           "components": {
             "fundamental_pass": true,
             "eps_min": 12.86,
-            "roe_min": 19.19,
+            "roe_min": 21.56,
             "tech_score": 35,
             "tech_signals": [
               "MACD多頭"
@@ -915,10 +924,11 @@
         {
           "stock_id": "2059",
           "name": "川湖",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
-            "歷史勝率 48% 低於五成"
+            "歷史勝率 48% 低於五成",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 59.9,
@@ -967,10 +977,11 @@
         {
           "stock_id": "2454",
           "name": "聯發科",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
-            "歷史勝率 45% 低於五成"
+            "歷史勝率 45% 低於五成",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 58.4,
@@ -1015,11 +1026,12 @@
         {
           "stock_id": "2498",
           "name": "宏達電",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 46% 低於五成",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.0%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 50.3,
@@ -1069,7 +1081,7 @@
         {
           "stock_id": "2603",
           "name": "長榮",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 46% 低於五成",
@@ -1080,7 +1092,7 @@
           "components": {
             "fundamental_pass": false,
             "eps_min": 16.7,
-            "roe_min": 8.92,
+            "roe_min": 9.38,
             "tech_score": 63,
             "tech_signals": [
               "均線多頭",
@@ -1125,7 +1137,7 @@
         {
           "stock_id": "0050",
           "name": "元大台灣50",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "基本面未過門檻",
@@ -1180,7 +1192,7 @@
         {
           "stock_id": "7765",
           "name": "中華資安",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "基本面未過門檻",
@@ -1238,7 +1250,7 @@
         {
           "stock_id": "2327",
           "name": "國巨",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 39% 低於五成",
@@ -1294,7 +1306,7 @@
         {
           "stock_id": "00631L",
           "name": "元大50正2",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 48% 低於五成",
@@ -1343,7 +1355,7 @@
         {
           "stock_id": "2408",
           "name": "南亞科",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 36% 低於五成",
@@ -1354,7 +1366,7 @@
           "components": {
             "fundamental_pass": false,
             "eps_min": -2.4,
-            "roe_min": -4.46,
+            "roe_min": -4.31,
             "tech_score": 35,
             "tech_signals": [
               "MACD多頭"
@@ -1392,7 +1404,7 @@
         {
           "stock_id": "2317",
           "name": "鴻海",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 33% 低於五成",
@@ -1403,7 +1415,7 @@
           "components": {
             "fundamental_pass": false,
             "eps_min": 10.25,
-            "roe_min": 8.07,
+            "roe_min": 8.65,
             "tech_score": 35,
             "tech_signals": [
               "MACD多頭"
@@ -1441,7 +1453,7 @@
         {
           "stock_id": "6669",
           "name": "緯穎",
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "strategy_id": "default",
           "risk_notes": [
             "價格資料不足"
@@ -1653,8 +1665,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": null,
-            "detail": "當日最低點等於收盤 2140，停損距離為零，風報比無定義"
+            "value": 5.2,
+            "detail": "波段目標+25% 推估 2675；(2675−2140)÷(2140−2037.15)＝5.20 → 良好；第一道壓力整數關卡 2200 只差 60.00 元，不足 1R（102.85 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -1671,19 +1683,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 2140.0,
-          "risk_pct": 0.0,
+          "price": 2037.15,
+          "risk_pct": 4.81,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 2140）"
+          "bar_low": 2140.0,
+          "atr_pct": 3.2,
+          "min_pct": 4.81,
+          "widened": true,
+          "position_factor": 1.0,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 2037.15，風險 4.8%）"
         },
         "resistance": {
           "price": 2200.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 2675.0,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -1895,9 +1918,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 2675.0,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 2200.0,
-            "note": "距現價 +2.8%"
+            "note": "距現價 +2.8%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -3134,9 +3162,9 @@
           },
           {
             "name": "風報比",
-            "pass": true,
-            "value": 6.0,
-            "detail": "第一道壓力整數關卡 220；(220−214)÷(214−213)＝6.00 → 良好"
+            "pass": false,
+            "value": 5.16,
+            "detail": "波段目標+25% 推估 267.5；(267.5−214)÷(214−203.624)＝5.16 → 良好；第一道壓力整數關卡 220 只差 6.00 元，不足 1R（10.38 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -3150,22 +3178,33 @@
             "detail": "對 MA20 乖離 -4.3%；連續上漲第 0 日"
           }
         ],
-        "passed": 2,
+        "passed": 1,
         "total": 4,
         "stop": {
-          "price": 213.0,
-          "risk_pct": 0.47,
+          "price": 203.62,
+          "risk_pct": 4.85,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 213）"
+          "bar_low": 213.0,
+          "atr_pct": 3.23,
+          "min_pct": 4.85,
+          "widened": true,
+          "position_factor": 1.0,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 203.62，風險 4.8%）"
         },
         "resistance": {
           "price": 220.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 267.5,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": null,
       "rebound_strength": null,
@@ -3316,16 +3355,21 @@
           }
         ]
       },
-      "verdict": "鴻海(2317)：結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
+      "verdict": "鴻海(2317)：結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
       "plan": {
         "stance": "無進場訊號",
-        "headline": "結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。",
+        "headline": "結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。",
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 267.5,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 220.0,
-            "note": "距現價 +2.8%"
+            "note": "距現價 +2.8%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -4563,8 +4607,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": 0.52,
-            "detail": "第一道壓力整數關卡 3800；(3800−3725)÷(3725−3580)＝0.52 → 不進場"
+            "value": 3.74,
+            "detail": "波段目標10/05 前波高 5165；(5165−3725)÷(3725−3339.76)＝3.74 → 良好；第一道壓力整數關卡 3800 只差 75.00 元，不足 1R（385.24 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -4581,19 +4625,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 3580.0,
-          "risk_pct": 3.89,
+          "price": 3339.76,
+          "risk_pct": 10.34,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 3580）"
+          "bar_low": 3580.0,
+          "atr_pct": 6.89,
+          "min_pct": 10.34,
+          "widened": true,
+          "position_factor": 0.48,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 3339.76，風險 10.3%）"
         },
         "resistance": {
           "price": 3800.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 5165.0,
+          "label": "10/05 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "name": "7-1 續漲拉回買點",
@@ -4777,9 +4832,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（10/05 前波高）",
+            "value": 5165.0,
+            "note": "距現價 +38.7%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 3800.0,
-            "note": "距現價 +2.0%"
+            "note": "距現價 +2.0%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -6005,8 +6065,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": 0.57,
-            "detail": "第一道壓力整數關卡 340；(340−334)÷(334−323.5)＝0.57 → 不進場"
+            "value": 4.1,
+            "detail": "波段目標10/29 前波高 497.5；(497.5−334)÷(334−294.154)＝4.10 → 良好；第一道壓力整數關卡 340 只差 6.00 元，不足 1R（39.85 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -6023,19 +6083,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 323.5,
-          "risk_pct": 3.14,
+          "price": 294.15,
+          "risk_pct": 11.93,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 323.5）"
+          "bar_low": 323.5,
+          "atr_pct": 7.95,
+          "min_pct": 11.93,
+          "widened": true,
+          "position_factor": 0.42,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 294.15，風險 11.9%）"
         },
         "resistance": {
           "price": 340.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 497.5,
+          "label": "10/29 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -6247,9 +6318,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（10/29 前波高）",
+            "value": 497.5,
+            "note": "距現價 +49.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 340.0,
-            "note": "距現價 +1.8%"
+            "note": "距現價 +1.8%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -7477,8 +7553,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": null,
-            "detail": "當日最低點等於收盤 1080，停損距離為零，風報比無定義"
+            "value": 2.1,
+            "detail": "波段目標+25% 推估 1350；(1350−1080)÷(1080−951.423)＝2.10 → 良好；第一道壓力整數關卡 1100 只差 20.00 元，不足 1R（128.58 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -7495,19 +7571,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 1080.0,
-          "risk_pct": 0.0,
+          "price": 951.42,
+          "risk_pct": 11.91,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 1080）"
+          "bar_low": 1080.0,
+          "atr_pct": 7.94,
+          "min_pct": 11.91,
+          "widened": true,
+          "position_factor": 0.42,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 951.42，風險 11.9%）"
         },
         "resistance": {
           "price": 1100.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 1350.0,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -7719,9 +7806,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 1350.0,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 1100.0,
-            "note": "距現價 +1.9%"
+            "note": "距現價 +1.9%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -8957,8 +9049,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": 0.9,
-            "detail": "第一道壓力整數關卡 370；(370−360.5)÷(360.5−350)＝0.90 → 不進場"
+            "value": 2.06,
+            "detail": "波段目標+25% 推估 450.62；(450.62−360.5)÷(360.5−316.8)＝2.06 → 良好；第一道壓力整數關卡 370 只差 9.50 元，不足 1R（43.70 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -8975,19 +9067,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 350.0,
-          "risk_pct": 2.91,
+          "price": 316.8,
+          "risk_pct": 12.12,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 350）"
+          "bar_low": 350.0,
+          "atr_pct": 8.08,
+          "min_pct": 12.12,
+          "widened": true,
+          "position_factor": 0.41,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 316.80，風險 12.1%）"
         },
         "resistance": {
           "price": 370.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 450.62,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 2,
@@ -9199,9 +9302,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 450.62,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 370.0,
-            "note": "距現價 +2.6%"
+            "note": "距現價 +2.6%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -10429,8 +10537,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": null,
-            "detail": "當日最低點等於收盤 91.65，停損距離為零，風報比無定義"
+            "value": 5.9,
+            "detail": "波段目標10/06 前波高 116.6；(116.6−91.65)÷(91.65−87.4193)＝5.90 → 良好；第一道壓力整數關卡 95 只差 3.35 元，不足 1R（4.23 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -10447,19 +10555,30 @@
         "passed": 2,
         "total": 4,
         "stop": {
-          "price": 91.65,
-          "risk_pct": 0.0,
+          "price": 87.42,
+          "risk_pct": 4.62,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 91.65）"
+          "bar_low": 91.65,
+          "atr_pct": 3.08,
+          "min_pct": 4.62,
+          "widened": true,
+          "position_factor": 1.0,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 87.42，風險 4.6%）"
         },
         "resistance": {
           "price": 95.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 116.6,
+          "label": "10/06 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -10671,9 +10790,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（10/06 前波高）",
+            "value": 116.6,
+            "note": "距現價 +27.2%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 95.0,
-            "note": "距現價 +3.7%"
+            "note": "距現價 +3.7%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -11911,8 +12035,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": 0.92,
-            "detail": "第一道壓力整數關卡 390；(390−384.5)÷(384.5−378.5)＝0.92 → 不進場"
+            "value": 1.67,
+            "detail": "波段目標+25% 推估 480.62；(480.62−384.5)÷(384.5−327.096)＝1.67 → 勉強可，部位減半；第一道壓力整數關卡 390 只差 5.50 元，不足 1R（57.40 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -11929,19 +12053,30 @@
         "passed": 2,
         "total": 4,
         "stop": {
-          "price": 378.5,
-          "risk_pct": 1.56,
+          "price": 327.1,
+          "risk_pct": 14.93,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 378.5）"
+          "bar_low": 378.5,
+          "atr_pct": 9.95,
+          "min_pct": 14.93,
+          "widened": true,
+          "position_factor": 0.33,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 327.10，風險 14.9%）"
         },
         "resistance": {
           "price": 390.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 480.62,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "name": "7-3 創新高四關",
@@ -12088,9 +12223,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 480.62,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 390.0,
-            "note": "距現價 +1.4%"
+            "note": "距現價 +1.4%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -13325,9 +13465,9 @@
           },
           {
             "name": "風報比",
-            "pass": true,
-            "value": 1.53,
-            "detail": "第一道壓力整數關卡 35；(35−33.85)÷(33.85−33.1)＝1.53 → 勉強可，部位減半"
+            "pass": false,
+            "value": 5.44,
+            "detail": "波段目標10/01 前波高 46.85；(46.85−33.85)÷(33.85−31.462)＝5.44 → 良好；第一道壓力整數關卡 35 只差 1.15 元，不足 1R（2.39 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -13341,22 +13481,33 @@
             "detail": "對 MA20 乖離 +0.9%；連續上漲第 0 日"
           }
         ],
-        "passed": 2,
+        "passed": 1,
         "total": 4,
         "stop": {
-          "price": 33.1,
-          "risk_pct": 2.22,
+          "price": 31.46,
+          "risk_pct": 7.05,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 33.1）"
+          "bar_low": 33.1,
+          "atr_pct": 4.7,
+          "min_pct": 7.05,
+          "widened": true,
+          "position_factor": 0.71,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 31.46，風險 7.0%）"
         },
         "resistance": {
           "price": 35.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 46.85,
+          "label": "10/01 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -13561,16 +13712,21 @@
           }
         ]
       },
-      "verdict": "宏達電(2498)：結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
+      "verdict": "宏達電(2498)：結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
       "plan": {
         "stance": "無進場訊號",
-        "headline": "結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。",
+        "headline": "結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。",
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（10/01 前波高）",
+            "value": 46.85,
+            "note": "距現價 +38.4%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 35.0,
-            "note": "距現價 +3.4%"
+            "note": "距現價 +3.4%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -14793,9 +14949,9 @@
           },
           {
             "name": "風報比",
-            "pass": true,
-            "value": 2.0,
-            "detail": "第一道壓力整數關卡 1500；(1500−1440)÷(1440−1410)＝2.00 → 良好"
+            "pass": false,
+            "value": 3.43,
+            "detail": "波段目標10/21 前波高 2020；(2020−1440)÷(1440−1270.92)＝3.43 → 良好；第一道壓力整數關卡 1500 只差 60.00 元，不足 1R（169.08 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -14809,22 +14965,33 @@
             "detail": "對 MA20 乖離 -6.7%；連續上漲第 0 日"
           }
         ],
-        "passed": 3,
+        "passed": 2,
         "total": 4,
         "stop": {
-          "price": 1410.0,
-          "risk_pct": 2.08,
+          "price": 1270.92,
+          "risk_pct": 11.74,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 1410）"
+          "bar_low": 1410.0,
+          "atr_pct": 7.83,
+          "min_pct": 11.74,
+          "widened": true,
+          "position_factor": 0.43,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 1270.92，風險 11.7%）"
         },
         "resistance": {
           "price": 1500.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 2020.0,
+          "label": "10/21 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -15029,16 +15196,21 @@
           }
         ]
       },
-      "verdict": "緯穎(6669)：結構定性「空頭」，訊號不成立，濾網 3/4（未過：結構）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
+      "verdict": "緯穎(6669)：結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、風報比）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
       "plan": {
         "stance": "無進場訊號",
-        "headline": "結構定性「空頭」，訊號不成立，濾網 3/4（未過：結構）。",
+        "headline": "結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、風報比）。",
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（10/21 前波高）",
+            "value": 2020.0,
+            "note": "距現價 +40.3%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 1500.0,
-            "note": "距現價 +4.2%"
+            "note": "距現價 +4.2%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -15828,8 +16000,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": 0.82,
-            "detail": "第一道壓力整數關卡 6600；(6600−6555)÷(6555−6500)＝0.82 → 不進場"
+            "value": 2.82,
+            "detail": "波段目標11/12 前波高 9100；(9100−6555)÷(6555−5652.61)＝2.82 → 良好；第一道壓力整數關卡 6600 只差 45.00 元，不足 1R（902.39 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -15846,19 +16018,30 @@
         "passed": 1,
         "total": 4,
         "stop": {
-          "price": 6500.0,
-          "risk_pct": 0.84,
+          "price": 5652.61,
+          "risk_pct": 13.77,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 6500）"
+          "bar_low": 6500.0,
+          "atr_pct": 9.18,
+          "min_pct": 13.77,
+          "widened": true,
+          "position_factor": 0.36,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 5652.61，風險 13.8%）"
         },
         "resistance": {
           "price": 6600.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 9100.0,
+          "label": "11/12 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -16070,9 +16253,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（11/12 前波高）",
+            "value": 9100.0,
+            "note": "距現價 +38.8%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 6600.0,
-            "note": "距現價 +0.7%"
+            "note": "距現價 +0.7%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -17300,8 +17488,8 @@
           {
             "name": "風報比",
             "pass": false,
-            "value": null,
-            "detail": "當日最低點等於收盤 24.7，停損距離為零，風報比無定義"
+            "value": 3.75,
+            "detail": "波段目標11/13 前波高 33.2；(33.2−24.7)÷(24.7−22.434)＝3.75 → 良好；第一道壓力整數關卡 25 只差 0.30 元，不足 1R（2.27 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -17318,19 +17506,30 @@
         "passed": 2,
         "total": 4,
         "stop": {
-          "price": 24.7,
-          "risk_pct": 0.0,
+          "price": 22.43,
+          "risk_pct": 9.17,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 24.7）"
+          "bar_low": 24.7,
+          "atr_pct": 6.12,
+          "min_pct": 9.17,
+          "widened": true,
+          "position_factor": 0.55,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 22.43，風險 9.2%）"
         },
         "resistance": {
           "price": 25.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 33.2,
+          "label": "11/13 前波高",
+          "estimated": false
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -17542,9 +17741,14 @@
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（11/13 前波高）",
+            "value": 33.2,
+            "note": "距現價 +34.4%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 25.0,
-            "note": "距現價 +1.2%"
+            "note": "距現價 +1.2%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -18781,9 +18985,9 @@
           },
           {
             "name": "風報比",
-            "pass": true,
-            "value": 1.5,
-            "detail": "第一道壓力整數關卡 11000；(11000−10955)÷(10955−10925)＝1.50 → 勉強可，部位減半"
+            "pass": false,
+            "value": 2.23,
+            "detail": "波段目標+25% 推估 13693.8；(13693.8−10955)÷(10955−9726.04)＝2.23 → 良好；第一道壓力整數關卡 11000 只差 45.00 元，不足 1R（1228.96 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -18797,22 +19001,33 @@
             "detail": "對 MA20 乖離 +5.3%；連續上漲第 0 日"
           }
         ],
-        "passed": 2,
+        "passed": 1,
         "total": 4,
         "stop": {
-          "price": 10925.0,
-          "risk_pct": 0.27,
+          "price": 9726.04,
+          "risk_pct": 11.22,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 10925）"
+          "bar_low": 10925.0,
+          "atr_pct": 7.48,
+          "min_pct": 11.22,
+          "widened": true,
+          "position_factor": 0.45,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 9726.04，風險 11.2%）"
         },
         "resistance": {
           "price": 11000.0,
           "label": "整數關卡"
         },
+        "swing_target": {
+          "price": 13693.75,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -19017,16 +19232,21 @@
           }
         ]
       },
-      "verdict": "信驊(5274)：結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
+      "verdict": "信驊(5274)：結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
       "plan": {
         "stance": "無進場訊號",
-        "headline": "結構定性「空頭」，訊號不成立，濾網 2/4（未過：結構、量能）。",
+        "headline": "結構定性「空頭」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。",
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 13693.75,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（整數關卡）",
             "value": 11000.0,
-            "note": "距現價 +0.4%"
+            "note": "距現價 +0.4%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
@@ -20251,9 +20471,9 @@
           },
           {
             "name": "風報比",
-            "pass": true,
-            "value": 3.0,
-            "detail": "第一道壓力11/11 擺動高 264.5；(264.5−260)÷(260−258.5)＝3.00 → 良好"
+            "pass": false,
+            "value": 4.98,
+            "detail": "波段目標+25% 推估 325；(325−260)÷(260−246.946)＝4.98 → 良好；第一道壓力11/11 擺動高 264.5 只差 4.50 元，不足 1R（13.05 元），走不到就先撞牆"
           },
           {
             "name": "量能",
@@ -20267,22 +20487,33 @@
             "detail": "對 MA20 乖離 +2.4%；連續上漲第 0 日"
           }
         ],
-        "passed": 2,
+        "passed": 1,
         "total": 4,
         "stop": {
-          "price": 258.5,
-          "risk_pct": 0.58,
+          "price": 246.95,
+          "risk_pct": 5.02,
           "void": false,
           "applicable": false,
-          "detail": "今日非訊號K，沒有初始停損可設（若成立會落在當日最低點 258.5）"
+          "bar_low": 258.5,
+          "atr_pct": 3.35,
+          "min_pct": 5.02,
+          "widened": true,
+          "position_factor": 1.0,
+          "detail": "今日非訊號K，沒有初始停損可設（若成立停損會落在 246.95，風險 5.0%）"
         },
         "resistance": {
           "price": 264.5,
           "label": "11/11 擺動高"
         },
+        "swing_target": {
+          "price": 325.0,
+          "label": "+25% 推估",
+          "estimated": true
+        },
         "conclusion": "無進場訊號",
         "wait": null,
-        "basis": "手冊第十章（參數規格章）；本章與前面各章衝突時以本章為準"
+        "rhythm": "波段（4–8 週）；資訊看日線收盤、每日更新，但停損不逐日改",
+        "basis": "手冊第十章（參數規格章）＋第十二章（交易節奏與停損尺度）；停損尺度、目標與部位依第十二章波段欄"
       },
       "checklist": {
         "passed": 3,
@@ -20487,16 +20718,21 @@
           }
         ]
       },
-      "verdict": "長榮(2603)：結構定性「擴張／混亂」，訊號不成立，濾網 2/4（未過：結構、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
+      "verdict": "長榮(2603)：結構定性「擴張／混亂」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。 手冊第十章：濾網四項須全數通過，缺一即不進場。 後續觀察：等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。",
       "plan": {
         "stance": "無進場訊號",
-        "headline": "結構定性「擴張／混亂」，訊號不成立，濾網 2/4（未過：結構、量能）。",
+        "headline": "結構定性「擴張／混亂」，訊號不成立，濾網 1/4（未過：結構、風報比、量能）。",
         "do": "手冊第十章：濾網四項須全數通過，缺一即不進場。",
         "levels": [
           {
+            "label": "波段目標（+25% 推估）",
+            "value": 325.0,
+            "note": "距現價 +25.0%"
+          },
+          {
             "label": "第一道壓力（11/11 擺動高）",
             "value": 264.5,
-            "note": "距現價 +1.7%"
+            "note": "距現價 +1.7%，分批停利第一關"
           }
         ],
         "watch_for": "等做多訊號成立（收盤同時突破 MA5 與前一日最高點）。"
