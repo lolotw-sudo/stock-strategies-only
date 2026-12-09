@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from stock_strategies import kline_report as kr
 from stock_strategies.kline_report import analyze
 
 CACHE_FILE = (
@@ -138,3 +139,25 @@ def test_next_day_has_no_signal(df):
     assert r["price"]["close"] == 1730.0
     assert r["chapter10"]["signal"]["long"] is False
     assert r["chapter10"]["conclusion"] == "無進場訊號"
+
+
+def test_holding_stop_gates_trailing_until_1r():
+    """10-3②：持股浮動獲利未達 1R 前，7-5 移動停利不啟用，守 12-2 口徑的初始停損。
+
+    國巨 2026-12-07：成本 388、現價 360.5、日均振幅 8.08%
+    → 1R＝1.5×8.08%×388＝47.03，初始停損 340.97，要站上 435.03 才輪到 7-5。
+    """
+    h = kr.holding_stop(360.5, 388.0, 8.08)
+    assert h["r_value"] == 47.03
+    assert h["initial_stop"] == 340.97
+    assert h["trail_trigger"] == 435.03
+    assert h["trail_enabled"] is False
+    assert h["unrealized_r"] == -0.58
+
+
+def test_holding_stop_enables_trailing_at_1r():
+    h = kr.holding_stop(435.03, 388.0, 8.08)
+    assert h["trail_enabled"] is True
+    assert h["unrealized_r"] == 1.0
+    # 剛好差一跳就還不算
+    assert kr.holding_stop(435.02, 388.0, 8.08)["trail_enabled"] is False

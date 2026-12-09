@@ -1296,6 +1296,23 @@ def _swing_target(close: float, confirmed_highs: list) -> dict:
     return {"price": round(lo, 2), "label": "+25% 推估", "estimated": True}
 
 
+def holding_stop(close: float, cost: float, atr_pct: float) -> dict:
+    """10-3②＋12-2　持有中的停損閘門：浮動獲利未達 1R 前，7-5 移動停利不啟用。
+
+    7-5 五法是「獲利 1R 之後」的移動停利；在那之前該守的是進場當時的初始停損。
+    進場那天的訊號K已不可考，故以成本為基準、取 12-2 允許的最小距離（1.5×日均振幅）回推。
+    atr_pct 是百分比（8.08 代表 8.08%）。
+    """
+    dist = SWING_STOP_ATR_MULT * (atr_pct / 100) * cost
+    return {
+        "initial_stop": round(cost - dist, 2),
+        "r_value": round(dist, 2),
+        "trail_trigger": round(cost + dist, 2),
+        "trail_enabled": bool(close >= cost + dist),
+        "unrealized_r": round((close - cost) / dist, 2) if dist else 0.0,
+    }
+
+
 def _ch10_filters(hist: pd.DataFrame, li: int, close: float, structure: dict,
                   resistance: dict | None, stop_price: float, bias_ma20: float,
                   swing_target: dict | None = None) -> list:

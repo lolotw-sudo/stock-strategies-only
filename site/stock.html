@@ -378,9 +378,14 @@
       if (plan.levels && plan.levels.length) {
         s += '<div class="levels">';
         plan.levels.forEach(function (lv) {
+          // 10-3②：持股但浮動獲利未達 1R 時，這裡給的 7-5 停利價還不該用
+          var note = lv.note;
+          if (holding && holding.trail_enabled === false && /已持有/.test(lv.label)) {
+            note = "7-5 未啟用（獲利未達 1R），先看下方減碼訊號的初始停損";
+          }
           s += '<div class="lv"><span class="lv-label">' + esc(lv.label) + "</span>" +
                '<span class="lv-value">' + esc(lv.value) + "</span>" +
-               '<span class="lv-note">' + esc(lv.note) + "</span></div>";
+               '<span class="lv-note">' + esc(note) + "</span></div>";
         });
         s += "</div>";
       }
@@ -424,27 +429,46 @@
     if (!alts.length) return "";
     var close = (a.price || {}).close;
 
+    // 10-3②：7-5 五法是「浮動獲利 ≥1R」之後的移動停利；還沒到就該守進場時的初始停損。
+    var trailOff = h && h.trail_enabled === false;
+
     var rows = alts.map(function (x) {
       return { method: x.method, price: x.price, dist: x.distance_pct, kind: "手冊五法" };
     });
     if (h) rows.push({ method: "你的成本", price: h.cost, dist: (close / h.cost - 1) * 100, kind: "個人參考" });
+    if (trailOff) {
+      rows.push({ method: "初始停損（12-2 自成本起算）", price: h.initial_stop,
+                  dist: (close - h.initial_stop) / close * 100, kind: "12-2 初始停損" });
+    }
     // 由緊到鬆＝觸發價由高到低
     rows.sort(function (p, q) { return q.price - p.price; });
 
     var s = '<div class="card"><h2>減碼訊號　<span class="sub">移動停利／停損的觸發價，由緊到鬆</span></h2>';
+    if (trailOff) {
+      s += '<div class="cost-note"><b>7-5 移動停利尚未啟用</b>：浮動獲利 ' + num(h.unrealized_r, 2) +
+           'R，未達 1R（10-3②）。現在該守的是進場時的初始停損 <b>' + num(h.initial_stop) +
+           '</b>（成本 ' + num(h.cost) + ' − 1R ' + num(h.r_value) + '，1R 依 12-2 的 1.5×日均振幅定距）；' +
+           '要等收盤站上 <b>' + num(h.trail_trigger) + '</b> 才輪到下面的 7-5 五法。</div>';
+    }
     s += '<div class="ladder">';
     rows.forEach(function (r) {
       var broken = r.price > close;
-      var rec = r.method === sl.recommended;
+      var isInit = r.kind === "12-2 初始停損";
+      // 閘門只關 7-5 移動停利；固定5%法是第八章的停損，任何時候都成立
+      var dormant = trailOff && methodSource(r.method) === "7-5 停利";
+      var rec = isInit || (!trailOff && r.method === sl.recommended);
       s += '<div class="rung' + (broken ? " broken" : rec ? " rec" : "") + '">';
-      s += '<span class="tag">' + (broken ? "已跌破" : rec ? "建議" : r.kind === "個人參考" ? "成本" : "未觸發") + "</span>";
+      s += '<span class="tag">' + (broken ? "已跌破" : rec ? "該守" : dormant ? "未啟用"
+            : r.kind === "個人參考" ? "成本" : "未觸發") + "</span>";
       s += '<span class="m">' + esc(r.method) +
            (methodSource(r.method) ? ' <span style="color:var(--skip);font-size:.68rem">' + methodSource(r.method) + "</span>" : "") + "</span>";
       s += '<span class="p">' + num(r.price) + "</span>";
       s += '<div class="d">' + (broken
             ? "現價已在此線下方，這個方法本身已失效"
             : "距現價 " + num(Math.abs(r.dist), 1) + "%") +
-           (rec ? "　·　" + esc(sl.reason) : "") + "</div>";
+           (isInit ? "　·　收盤跌破即認賠出場，不看盤中"
+            : dormant ? "　·　需浮動獲利 ≥1R 才啟用"
+            : rec ? "　·　" + esc(sl.reason) : "") + "</div>";
       s += "</div>";
     });
     s += "</div>";

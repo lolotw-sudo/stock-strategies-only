@@ -32,7 +32,7 @@ from stock_strategies.chips_report import analyze_chips
 from stock_strategies.data import get_price_history
 from stock_strategies.evaluate import evaluate
 from stock_strategies.json_safe import json_safe
-from stock_strategies.kline_report import analyze as analyze_kline
+from stock_strategies.kline_report import analyze as analyze_kline, holding_stop
 from stock_strategies.loader import get_strategy
 from stock_strategies.market import apply_market_filter, get_market_state
 from stock_strategies.night_session import (
@@ -153,6 +153,11 @@ def main():
                 holding = parse_holding(row)
                 if holding and "error" not in a:
                     a["holding"] = _holding_pnl(holding, a["price"]["close"])
+                    # 10-3②：浮動獲利未達 1R 前不啟用 7-5 移動停利，守初始停損
+                    atr = ((a.get("chapter10") or {}).get("stop") or {}).get("atr_pct")
+                    if atr:
+                        a["holding"].update(
+                            holding_stop(a["price"]["close"], holding["cost"], atr))
                 # 籌碼面（非手冊內容、不參與燈號）：失敗只讓這一段缺席，不能拖垮整檔分析
                 try:
                     a["chips"] = analyze_chips(sid, px)
