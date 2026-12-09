@@ -132,6 +132,35 @@
   .chip-extra { font-size: 0.75rem; color: var(--muted); margin-top: 11px; line-height: 1.7; }
   .chip-stale { color: var(--err); }
 
+  /* 被動投資（ETF 長抱） */
+  .pv-note {
+    font-size: 0.68rem; color: var(--skip); border: 1px dashed var(--line);
+    border-radius: 6px; padding: 5px 9px; margin-bottom: 11px; line-height: 1.5;
+  }
+  .pv-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+  .pv-grid .c {
+    flex: 1 1 42%; min-width: 118px; background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+  }
+  .pv-grid .l { font-size: 0.67rem; color: var(--muted); }
+  .pv-grid .v {
+    font-family: ui-monospace, monospace; font-size: 1.02rem; font-weight: 600;
+    font-variant-numeric: tabular-nums; margin-top: 2px;
+  }
+  .pv-grid .v.txt { font-family: inherit; font-size: 0.92rem; }
+  .pv-grid .n { font-size: 0.68rem; color: var(--skip); margin-top: 3px; line-height: 1.45; }
+  .pv-bar {
+    position: relative; height: 6px; border-radius: 999px; margin: 20px 2px 7px;
+    background: linear-gradient(90deg, rgba(244,63,94,.5), rgba(138,147,160,.22) 50%, rgba(251,146,60,.5));
+  }
+  .pv-bar .dot {
+    position: absolute; top: -5px; width: 15px; height: 15px; margin-left: -7px;
+    border-radius: 50%; background: var(--text); border: 2px solid var(--panel);
+  }
+  .pv-ends { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); }
+  .pv-why { font-size: 0.82rem; line-height: 1.75; margin: 12px 0 0; padding-left: 18px; }
+  .pv-why li { margin-bottom: 1px; }
+
   /* 圖表 */
   #chart { width: 100%; height: 260px; }
   #vol { width: 100%; height: 74px; margin-top: 2px; }
@@ -218,8 +247,11 @@
       display: grid; grid-template-columns: minmax(0, 1fr) 348px;
       gap: 0 16px; align-items: start;
     }
-    .layout > .main { grid-column: 1; }
-    .layout > .side { grid-column: 2; order: 0; position: sticky; top: 14px; }
+    /* 兩欄都要釘在第 1 列：只寫 grid-column 的話，DOM 在前的 .side 先佔走
+       第 1 列第 2 欄，自動排版的游標就回不去第 1 列，.main 會被擠到第 2 列，
+       左欄頂端因此空出一大塊。 */
+    .layout > .main { grid-column: 1; grid-row: 1; }
+    .layout > .side { grid-column: 2; grid-row: 1; order: 0; position: sticky; top: 14px; }
     #chart { height: 440px; }
     #vol { height: 96px; }
     .head h1 { font-size: 1.6rem; }
@@ -317,7 +349,14 @@
               '">' + esc(wave.trend) + "</span>・" + esc(wave.pattern) + "　" + esc(a.date) + " 收盤</div>";
     }
 
-    html += '<div class="layout"><div class="side">' + sideHtml(a, plan, holding) + '</div><div class="main">';
+    var band = a.band && !a.band.error ? a.band : null;
+    var isPassive = !!(band && band.action);   // ETF 長抱才有行動建議
+    html += '<div class="layout"><div class="side">' +
+            sideHtml(a, isPassive ? null : plan, holding) + '</div><div class="main">';
+
+    // ── 價格通道（每檔都有）。ETF 是當天的主角，排在 K 線圖前面；
+    //    個股的主角仍是手冊判讀，通道排在 K 線圖後面當刻度看。
+    if (isPassive) html += renderBand(a);
 
     // ── K線圖 ──
     if (a.ohlc && a.ohlc.length) {
@@ -327,13 +366,23 @@
               '<span><i style="background:#3b82f6"></i>MA10</span>' +
               '<span><i style="background:#b5457a"></i>MA20</span>' +
               (holding ? '<span><i style="background:#e6e9ee"></i>你的成本 ' + num(holding.cost) + "</span>" : "") +
+              (band ? '<span><i style="background:#6b7280"></i>布林上下軌</span>' +
+                           '<span><i style="background:#f43f5e"></i>地板線</span>' +
+                           '<span><i style="background:#fb923c"></i>天花板線</span>' : "") +
               "</div>";
       html += '<div id="chart"></div><div id="vol"></div></div>';
     }
 
+    if (band && !isPassive) html += renderBand(a);
+
     // ── 依情境分流：有部位看減碼，沒部位看進場 ──
-    html += renderCh10(a);
-    html += holding ? renderExitLadder(a, holding) : renderEntry(a);
+    // ETF 長抱：波段交易那一整套收進折疊區，不要每天跟四個指標搶注意力
+    var swing = (isPassive ? planCard(plan, holding) : "") + renderCh10(a) +
+                (holding ? renderExitLadder(a, holding) : renderEntry(a));
+    html += isPassive
+      ? '<details><summary>波段交易判讀（朱家泓手冊・長抱可以不看）</summary><div class="body">'
+        + swing + "</div></details>"
+      : swing;
 
     // ── 上方壓力（兩種情境都有用：有部位是停利參考，沒部位是壓力關卡）──
     if (a.resistance && a.resistance.length) {
@@ -365,6 +414,13 @@
 
   // 側欄：操作計畫（桌機固定跟隨）＋ 你的部位
   function sideHtml(a, plan, holding) {
+    var s = plan ? planCard(plan, holding) : "";
+    if (holding) s += renderPosition(holding, a);
+    return s;
+  }
+
+  // 波段操作計畫（ETF 長抱時改收進下方的折疊區，不佔側欄）
+  function planCard(plan, holding) {
     var s = "";
     if (plan) {
       // 「訊號成立但不進場」含「成立」二字——不進場的判定必須先攔，否則會被染成買進紅
@@ -392,7 +448,6 @@
       s += '<div class="kv"><span class="k">後續觀察</span>' + esc(plan.watch_for) + "</div>";
       s += "</div>";
     }
-    if (holding) s += renderPosition(holding, a);
     return s;
   }
 
@@ -729,6 +784,115 @@
     return s;
   }
 
+  // 價格通道：年線趨勢／現在位置／地板線／布林通道（每一檔都有）
+  // ETF 多一個行動建議（加碼／照原計畫／暫停加碼），個股沒有——進出場看手冊那一套。
+  var PV_STANCE = { ADD: "stance-go", HOLD: "stance-hold", PAUSE: "stance-trim" };
+
+  function renderBand(a) {
+    var p = a.band;
+    if (!p || p.error) return "";
+    var f = p.floor || {}, bb = p.bollinger || {}, tr = p.trend || {};
+    var act = p.action;   // 只有 ETF 有
+
+    var s = '<div class="card"><h2>' + (act ? "被動投資判讀　" : "價格通道　")
+          + '<span class="sub">' + (act ? "ETF 長抱：只看這四個指標" : "地板線／天花板線／布林通道") + "</span></h2>";
+    s += '<div class="pv-note">地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 百分位／正乖離第 95 百分位），'
+       + '作法出自權證小哥「地板天花板反轉價位監控表」：碰到地板容易反彈、碰到天花板容易回檔。'
+       + (act
+          ? '原作者說明這組線看的是短線波動特性，所以這裡只拿它決定「什麼時候加碼」，不拿它決定賣出——長期方向交給年線。'
+          : '原作者說明這組線看的是<b>短線</b>波動特性，不是長線趨勢判斷：它只是漲多跌深的參考刻度，'
+            + '這檔要不要進出場仍以下方《K線訊號判讀手冊》的判讀為準。')
+       + "</div>";
+
+    if (act) {
+      s += '<div class="stance ' + (PV_STANCE[act.code] || "stance-hold") + '">' + esc(act.label || "—") + "</div>";
+      if (p.leveraged) s += ' <span class="badge badge-hot">槓桿 ETF・有波動耗損</span>';
+    }
+
+    s += '<div class="pv-grid">';
+
+    // ① 年線趨勢
+    s += '<div class="c"><div class="l">① 年線趨勢（長期方向）</div>';
+    if (tr.insufficient) {
+      s += '<div class="v txt">—</div><div class="n">' + esc(tr.note || "資料不足") + "</div>";
+    } else {
+      s += '<div class="v txt ' + (tr.code === "bull" ? "up" : tr.code === "bear" ? "down" : "flat") + '">'
+         + esc(tr.label) + "</div>";
+      s += '<div class="n">年線 ' + num(tr.ma240) + "　乖離 " + pct(tr.bias_ma240) + "<br>" + esc(tr.note || "") + "</div>";
+    }
+    s += "</div>";
+
+    // ② 現在位置（股性帶百分位）
+    s += '<div class="c"><div class="l">② 現在位置（股性帶）</div>';
+    if (f.insufficient) {
+      s += '<div class="v txt">—</div><div class="n">' + esc(f.note || "樣本不足") + "</div>";
+    } else {
+      s += '<div class="v txt">' + esc(f.label) + "</div>";
+      s += '<div class="n">乖離 ' + pct(f.bias) + "　第 " + esc(f.percentile) + " 百分位<br>取樣 "
+         + esc(f.sample_from) + " ~ " + esc(f.sample_to) + "（" + esc(f.samples) + " 天）</div>";
+    }
+    s += "</div>";
+
+    // ③ 地板線
+    s += '<div class="c"><div class="l">③ 地板線' + (act ? "（加碼點）" : "（跌深參考）") + "</div>";
+    if (f.insufficient) {
+      s += '<div class="v">—</div><div class="n">樣本不足，先不給線</div>';
+    } else {
+      s += '<div class="v">' + num(f.floor_price) + "</div>";
+      s += '<div class="n">乖離門檻 ' + pct(f.floor_bias) + "<br>"
+         + (f.to_floor_pct >= 0 ? "已跌破地板線" : "再跌 " + num(Math.abs(f.to_floor_pct)) + "% 碰到") + "</div>";
+    }
+    s += "</div>";
+
+    // ④ 布林通道
+    s += '<div class="c"><div class="l">④ 布林通道（20MA ±2σ）</div>';
+    if (bb.insufficient) {
+      s += '<div class="v">—</div><div class="n">' + esc(bb.note || "資料不足") + "</div>";
+    } else {
+      s += '<div class="v">' + num(bb.lower) + " ~ " + num(bb.upper) + "</div>";
+      s += '<div class="n">' + esc(bb.label) + "　%B " + esc(bb.pct_b) + "<br>中軌 " + num(bb.mid)
+         + "　帶寬 " + num(bb.bandwidth) + "%</div>";
+    }
+    s += "</div></div>";   // .pv-grid
+
+    // 地板 → 天花板 的位置條
+    if (!f.insufficient) {
+      var at = Math.max(0, Math.min(100, Number(f.percentile)));
+      s += '<div class="pv-bar"><div class="dot" style="left:' + at.toFixed(1) + '%"></div></div>';
+      s += '<div class="pv-ends"><span>地板線 ' + num(f.floor_price) + "</span>"
+         + "<span>現價 " + num(p.close) + "</span>"
+         + "<span>天花板線 " + num(f.ceiling_price) + "</span></div>";
+    }
+
+    if (act && (act.why || []).length) {
+      s += '<ul class="pv-why">';
+      act.why.forEach(function (w) { s += "<li>" + esc(w) + "</li>"; });
+      s += "</ul>";
+    }
+
+    if (p.split_adjusted) {
+      s += '<div class="n" style="font-size:.68rem;color:var(--skip);margin-top:9px">'
+         + "※ 這檔有分割／減資，上面的均線與股性帶已把斷層前的價格還原到今天的基準（共 "
+         + esc(p.history_days) + " 個交易日）。</div>";
+    }
+    return s + "</div>";
+  }
+
+  // 布林通道（給 K 線圖畫上下軌用）
+  function bbands(data, n, k) {
+    var up = [], lo = [];
+    for (var i = n - 1; i < data.length; i++) {
+      var sum = 0, j;
+      for (j = i - n + 1; j <= i; j++) sum += data[j].close;
+      var m = sum / n, sq = 0;
+      for (j = i - n + 1; j <= i; j++) sq += Math.pow(data[j].close - m, 2);
+      var sd = Math.sqrt(sq / (n - 1));   // 與 pandas .std() 同為樣本標準差
+      up.push({ time: data[i].time, value: +(m + k * sd).toFixed(2) });
+      lo.push({ time: data[i].time, value: +(m - k * sd).toFixed(2) });
+    }
+    return { upper: up, lower: lo };
+  }
+
   function sma(data, n) {
     var out = [];
     for (var i = n - 1; i < data.length; i++) {
@@ -779,6 +943,34 @@
       var ls = chart.addLineSeries({ color: p[1], lineWidth: 1, priceLineVisible: false, lastValueVisible: false });
       ls.setData(sma(bars, p[0]));
     });
+    var pv = a.band && !a.band.error ? a.band : null;
+    if (pv) {
+      var ma20 = sma(bars, 20);
+      var bbCfg = pv.bollinger || {};
+      if (!bbCfg.insufficient) {
+        var bands = bbands(bars, 20, bbCfg.sigma || 2);
+        [bands.upper, bands.lower].forEach(function (d) {
+          var ls = chart.addLineSeries({
+            color: "#6b7280", lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Dotted,
+            priceLineVisible: false, lastValueVisible: false,
+          });
+          ls.setData(d);
+        });
+      }
+      var fl = pv.floor || {};
+      if (!fl.insufficient) {
+        // 地板／天花板線＝當天 20MA × 乖離門檻倍數，所以是會跟著均線走的線，不是水平線
+        [[fl.floor_mult, "#f43f5e"], [fl.ceiling_mult, "#fb923c"]].forEach(function (cfg) {
+          var ls = chart.addLineSeries({
+            color: cfg[1], lineWidth: 2, lineStyle: LightweightCharts.LineStyle.Dashed,
+            priceLineVisible: false, lastValueVisible: false,
+          });
+          ls.setData(ma20.map(function (pt) {
+            return { time: pt.time, value: +(pt.value * cfg[0]).toFixed(2) };
+          }));
+        });
+      }
+    }
     if (holding) {
       candle.createPriceLine({
         price: holding.cost, color: "#e6e9ee", lineWidth: 1,

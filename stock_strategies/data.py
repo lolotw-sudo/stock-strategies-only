@@ -73,7 +73,14 @@ def drop_pre_split(df: pd.DataFrame) -> pd.DataFrame:
     return df.iloc[int(breaks[-1]):].reset_index(drop=True)
 
 
-def get_price_history(stock_id: str, years: int = 3) -> pd.DataFrame:
+def get_price_history(
+    stock_id: str, years: int = 3, keep_pre_split: bool = False
+) -> pd.DataFrame:
+    """日線歷史。預設截掉最後一次分割／減資斷層之前的資料（見 drop_pre_split）。
+
+    keep_pre_split=True 時保留全段——給「對價格基準免疫」或「自行還原權值」的
+    計算用（passive.back_adjust 需要跨過斷層才算得出年線與五年股性帶）。
+    """
     start = (datetime.now() - timedelta(days=365 * years + 60)).strftime("%Y-%m-%d")
     df = fetch_finmind_cached("TaiwanStockPrice", stock_id, start)
     if df.empty:
@@ -82,10 +89,16 @@ def get_price_history(stock_id: str, years: int = 3) -> pd.DataFrame:
     for col in ["open", "high", "low", "close", "volume"]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
+    # FinMind 偶爾回傳 close=0 的壞資料（2317 在 2025-07-30 就有一筆）。留著的話
+    # drop_pre_split 會把它當成價格斷層，斷層之前的歷史整段被截掉，均線與乖離全錯。
+    # 價格為 0 的交易日不存在，直接丟掉這一列。
+    if "close" in df.columns:
+        df = df[df["close"] > 0]
     # FinMind 偶爾對同一天回傳兩筆（量不同）。重複的列會讓 MA 與擺動點取樣整個位移——
     # 2308 的季線就因此從 1879 變成 1864，第十章的風報比與壓力判定會全錯。
     df = df.drop_duplicates(subset="date", keep="last")
-    return drop_pre_split(df.sort_values("date").reset_index(drop=True))
+    df = df.sort_values("date").reset_index(drop=True)
+    return df if keep_pre_split else drop_pre_split(df)
 
 
 def get_fundamental(stock_id: str) -> dict:

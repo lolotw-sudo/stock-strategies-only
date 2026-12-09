@@ -3,6 +3,7 @@
 讀 watchlist → 對每個策略評分（套大盤/夜盤濾鏡）→ 對每檔股票另外跑一次
 朱家泓K線深度分析（與策略無關，全域只存一份，由各策略結果用 stock_id 參照）
 → 另外跑一次籌碼面判讀（三大法人／融資，非手冊內容、不參與燈號）
+→ 每檔再算一次價格通道（年線／地板天花板／布林），ETF 另加被動投資的行動建議
 → 寫出 site/data/latest.json。
 
 執行: uv run python scripts/export_board.py
@@ -35,6 +36,7 @@ from stock_strategies.json_safe import json_safe
 from stock_strategies.kline_report import analyze as analyze_kline, holding_stop
 from stock_strategies.loader import get_strategy
 from stock_strategies.market import apply_market_filter, get_market_state
+from stock_strategies.passive import analyze_band, analyze_passive, is_passive
 from stock_strategies.night_session import (
     apply_night_filter,
     get_night_session,
@@ -51,6 +53,7 @@ ORDER = {"SELL": 0, "BUY": 1, "WATCH": 2, "SKIP": 3, "ERROR": 4}
 
 
 OHLC_DAYS = 120   # 看板 K 線圖顯示的天數；再長對日線判讀沒有幫助，只是把 JSON 撐大
+BAND_YEARS = 5     # 地板／天花板線的股性帶取樣長度（權證小哥監控表用五年）
 
 
 def _ohlc_series(px) -> list:
@@ -163,6 +166,15 @@ def main():
                     a["chips"] = analyze_chips(sid, px)
                 except Exception as e:
                     a["chips"] = {"error": str(e)[:120]}
+                # 價格通道（年線／地板天花板／布林）：每一檔都算，要畫在 K 線圖上。
+                # 需要跨過分割斷層的長序列，所以另外抓一份五年的日線。
+                # ETF 再多一段被動投資的行動建議；個股的進出場仍由策略決定。
+                try:
+                    px_long = get_price_history(sid, BAND_YEARS, keep_pre_split=True)
+                    builder = analyze_passive if is_passive(sid) else analyze_band
+                    a["band"] = builder(px_long, sid, name)
+                except Exception as e:
+                    a["band"] = {"error": str(e)[:120]}
                 analysis[sid] = a
         except Exception as e:
             analysis[sid] = {"error": str(e)[:200]}
