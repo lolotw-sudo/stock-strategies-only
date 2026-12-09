@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T08:36:17.937484+08:00",
-  "generated_at_display": "2026-12-09 08:36（台北時間）",
+  "generated_at": "2026-12-09T09:24:54.302680+08:00",
+  "generated_at_display": "2026-12-09 09:24（台北時間）",
   "market": {
     "bullish": false,
     "close": 38976.81,
@@ -646,7 +646,7 @@
             "基本面未過門檻"
           ],
           "action": "SKIP",
-          "signal_score": 36.1,
+          "signal_score": 46.5,
           "components": {
             "fundamental_pass": false,
             "eps_min": 10.25,
@@ -655,8 +655,8 @@
             "tech_signals": [
               "MACD多頭"
             ],
-            "backtest_winrate": 0.211,
-            "backtest_samples": 57,
+            "backtest_winrate": 0.557,
+            "backtest_samples": 203,
             "volume_patterns": [],
             "volume_details": {},
             "volume_bonus": 0,
@@ -1227,6 +1227,54 @@
           "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
         },
         {
+          "stock_id": "2317",
+          "name": "鴻海",
+          "date": "2026-12-09",
+          "strategy_id": "default",
+          "risk_notes": [
+            "基本面未過門檻"
+          ],
+          "action": "SKIP",
+          "signal_score": 45.7,
+          "components": {
+            "fundamental_pass": false,
+            "eps_min": 10.25,
+            "roe_min": 8.65,
+            "tech_score": 35,
+            "tech_signals": [
+              "MACD多頭"
+            ],
+            "backtest_winrate": 0.579,
+            "backtest_samples": 209,
+            "volume_patterns": [],
+            "volume_details": {},
+            "volume_bonus": 0,
+            "volume_verdict": "量能平淡，無特殊訊號",
+            "kline_domain": {
+              "buyer_pct": 0.0,
+              "seller_pct": 0.0,
+              "type": ""
+            },
+            "kline_position": "",
+            "kline_verdict": "",
+            "kline_warnings": []
+          },
+          "trend": {
+            "chg_5d": -4.19,
+            "chg_20d": -10.14,
+            "vol_ratio": 0.62,
+            "pct_from_high": -30.9,
+            "above_ma20": false,
+            "above_ma60": false
+          },
+          "entry_price": 217.0,
+          "stop_loss_price": 199.64,
+          "target_price": 238.7,
+          "risk_reward_ratio": 1.25,
+          "position_size_pct": 20.0,
+          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
+        },
+        {
           "stock_id": "00631L",
           "name": "元大50正2",
           "date": "2026-12-09",
@@ -1381,55 +1429,6 @@
           "entry_price": 358.0,
           "stop_loss_price": 329.36,
           "target_price": 393.8,
-          "risk_reward_ratio": 1.25,
-          "position_size_pct": 20.0,
-          "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
-        },
-        {
-          "stock_id": "2317",
-          "name": "鴻海",
-          "date": "2026-12-09",
-          "strategy_id": "default",
-          "risk_notes": [
-            "歷史勝率 33% 低於五成",
-            "基本面未過門檻"
-          ],
-          "action": "SKIP",
-          "signal_score": 35.8,
-          "components": {
-            "fundamental_pass": false,
-            "eps_min": 10.25,
-            "roe_min": 8.65,
-            "tech_score": 35,
-            "tech_signals": [
-              "MACD多頭"
-            ],
-            "backtest_winrate": 0.333,
-            "backtest_samples": 63,
-            "volume_patterns": [],
-            "volume_details": {},
-            "volume_bonus": 0,
-            "volume_verdict": "量能平淡，無特殊訊號",
-            "kline_domain": {
-              "buyer_pct": 0.0,
-              "seller_pct": 0.0,
-              "type": ""
-            },
-            "kline_position": "",
-            "kline_verdict": "",
-            "kline_warnings": []
-          },
-          "trend": {
-            "chg_5d": -4.19,
-            "chg_20d": -10.14,
-            "vol_ratio": 0.62,
-            "pct_from_high": -30.9,
-            "above_ma20": false,
-            "above_ma60": false
-          },
-          "entry_price": 217.0,
-          "stop_loss_price": 199.64,
-          "target_price": 238.7,
           "risk_reward_ratio": 1.25,
           "position_size_pct": 20.0,
           "entry_rule": "明日以開盤價進場，停損 -8% / 停利 +10%（下方參考價為今日收盤）"
@@ -2947,6 +2946,54 @@
           "retail_5d_pct": 0.7
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2330",
+        "name": "台積電",
+        "date": "2026-12-08",
+        "close": 2130.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 875,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 2150.52,
+          "bias_ma240": -0.95,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 856,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 2209.75,
+          "bias": -3.61,
+          "floor_bias": -7.72,
+          "ceiling_bias": 9.24,
+          "floor_price": 2039.11,
+          "ceiling_price": 2413.99,
+          "floor_mult": 0.9228,
+          "ceiling_mult": 1.0924,
+          "to_floor_pct": -4.27,
+          "to_ceiling_pct": 13.33,
+          "percentile": 9.6,
+          "label": "偏低、接近地板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 2209.75,
+          "upper": 2422.96,
+          "lower": 1996.54,
+          "pct_b": 31.3,
+          "bandwidth": 19.3,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2317": {
@@ -4394,6 +4441,54 @@
           "retail_5d_pct": -1.59
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2317",
+        "name": "鴻海",
+        "date": "2026-12-08",
+        "close": 217.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 874,
+        "trend": {
+          "insufficient": false,
+          "code": "bear",
+          "label": "長期空頭",
+          "ma240": 237.0,
+          "bias_ma240": -8.44,
+          "slope_up": false,
+          "note": "跌破年線、年線下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 855,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 222.32,
+          "bias": -2.4,
+          "floor_bias": -9.63,
+          "ceiling_bias": 13.82,
+          "floor_price": 200.92,
+          "ceiling_price": 253.06,
+          "floor_mult": 0.9037,
+          "ceiling_mult": 1.1382,
+          "to_floor_pct": -7.41,
+          "to_ceiling_pct": 16.62,
+          "percentile": 26.3,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 222.32,
+          "upper": 242.78,
+          "lower": 201.87,
+          "pct_b": 37.0,
+          "bandwidth": 18.4,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2454": {
@@ -5856,6 +5951,54 @@
           "retail_5d_pct": 3.6
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2454",
+        "name": "聯發科",
+        "date": "2026-12-08",
+        "close": 3775.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 875,
+        "trend": {
+          "insufficient": false,
+          "code": "bull",
+          "label": "長期多頭",
+          "ma240": 3175.58,
+          "bias_ma240": 18.88,
+          "slope_up": true,
+          "note": "站在年線上、年線上彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 856,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 3839.75,
+          "bias": -1.69,
+          "floor_bias": -12.9,
+          "ceiling_bias": 18.25,
+          "floor_price": 3344.45,
+          "ceiling_price": 4540.54,
+          "floor_mult": 0.871,
+          "ceiling_mult": 1.1825,
+          "to_floor_pct": -11.41,
+          "to_ceiling_pct": 20.28,
+          "percentile": 30.1,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 3839.75,
+          "upper": 4221.64,
+          "lower": 3457.86,
+          "pct_b": 41.5,
+          "bandwidth": 19.89,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2408": {
@@ -7342,6 +7485,54 @@
           "retail_5d_pct": -0.66
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2408",
+        "name": "南亞科",
+        "date": "2026-12-08",
+        "close": 328.5,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 875,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 348.06,
+          "bias_ma240": -5.62,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 856,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 332.0,
+          "bias": -1.05,
+          "floor_bias": -16.93,
+          "ceiling_bias": 29.7,
+          "floor_price": 275.78,
+          "ceiling_price": 430.61,
+          "floor_mult": 0.8307,
+          "ceiling_mult": 1.297,
+          "to_floor_pct": -16.05,
+          "to_ceiling_pct": 31.08,
+          "percentile": 43.1,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 332.0,
+          "upper": 405.53,
+          "lower": 258.47,
+          "pct_b": 47.6,
+          "bandwidth": 44.29,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2308": {
@@ -8843,6 +9034,54 @@
           "retail_5d_pct": -2.42
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2308",
+        "name": "台達電",
+        "date": "2026-12-08",
+        "close": 1075.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 874,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 1609.91,
+          "bias_ma240": -33.23,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 855,
+          "sample_from": "2023-06-02",
+          "sample_to": "2026-12-08",
+          "ma20": 1116.5,
+          "bias": -3.72,
+          "floor_bias": -16.5,
+          "ceiling_bias": 16.35,
+          "floor_price": 932.3,
+          "ceiling_price": 1299.1,
+          "floor_mult": 0.835,
+          "ceiling_mult": 1.1635,
+          "to_floor_pct": -13.27,
+          "to_ceiling_pct": 20.85,
+          "percentile": 18.4,
+          "label": "偏低、接近地板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 1116.5,
+          "upper": 1310.9,
+          "lower": 922.1,
+          "pct_b": 39.3,
+          "bandwidth": 34.82,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2327": {
@@ -10344,6 +10583,54 @@
           "retail_5d_pct": -1.17
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2327",
+        "name": "國巨",
+        "date": "2026-12-08",
+        "close": 358.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": true,
+        "history_days": 867,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 479.1,
+          "bias_ma240": -25.28,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 848,
+          "sample_from": "2023-06-02",
+          "sample_to": "2026-12-08",
+          "ma20": 361.38,
+          "bias": -0.93,
+          "floor_bias": -21.92,
+          "ceiling_bias": 25.7,
+          "floor_price": 282.16,
+          "ceiling_price": 454.27,
+          "floor_mult": 0.7808,
+          "ceiling_mult": 1.257,
+          "to_floor_pct": -21.18,
+          "to_ceiling_pct": 26.89,
+          "percentile": 39.0,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 361.38,
+          "upper": 432.56,
+          "lower": 290.19,
+          "pct_b": 47.6,
+          "bandwidth": 39.4,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "0050": {
@@ -11845,6 +12132,62 @@
           "retail_5d_pct": -8.97
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "0050",
+        "name": "元大台灣50",
+        "date": "2026-12-08",
+        "close": 91.3,
+        "is_etf": true,
+        "leveraged": false,
+        "split_adjusted": true,
+        "history_days": 839,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 92.56,
+          "bias_ma240": -1.36,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 820,
+          "sample_from": "2023-07-18",
+          "sample_to": "2026-12-08",
+          "ma20": 94.74,
+          "bias": -3.63,
+          "floor_bias": -8.42,
+          "ceiling_bias": 8.08,
+          "floor_price": 86.76,
+          "ceiling_price": 102.4,
+          "floor_mult": 0.9158,
+          "ceiling_mult": 1.0808,
+          "to_floor_pct": -4.97,
+          "to_ceiling_pct": 12.15,
+          "percentile": 9.3,
+          "label": "偏低、接近地板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 94.74,
+          "upper": 104.53,
+          "lower": 84.94,
+          "pct_b": 32.4,
+          "bandwidth": 20.67,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。",
+        "action": {
+          "code": "HOLD",
+          "label": "照原計畫定期定額",
+          "why": [
+            "乖離 -3.63%，在股性帶的第 9.3 百分位（偏低、接近地板）；再跌 4.97% 碰到地板線 86.76",
+            "長期盤整：跌破年線但年線還沒下彎"
+          ]
+        }
       }
     },
     "7765": {
@@ -13234,21 +13577,6 @@
           6553458
         ]
       ],
-      "holding": {
-        "cost": 220.0,
-        "shares": 1000,
-        "cost_basis": "最高單筆成本（非平均成本）",
-        "close": 366.0,
-        "return_pct": 66.36,
-        "above_cost": true,
-        "market_value": 366000.0,
-        "pnl": 146000.0,
-        "initial_stop": 185.75,
-        "r_value": 34.25,
-        "trail_trigger": 254.25,
-        "trail_enabled": true,
-        "unrealized_r": 4.26
-      },
       "chips": {
         "price_date": "2026-12-08",
         "unavailable": "券商分點進出（哪家券商在買）需 FinMind 贊助會員權限，免費金鑰抓不到",
@@ -13306,6 +13634,54 @@
           "retail_5d_pct": 37.74
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "7765",
+        "name": "中華資安",
+        "date": "2026-12-08",
+        "close": 366.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 559,
+        "trend": {
+          "insufficient": false,
+          "code": "bull",
+          "label": "長期多頭",
+          "ma240": 246.15,
+          "bias_ma240": 48.69,
+          "slope_up": true,
+          "note": "站在年線上、年線上彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 540,
+          "sample_from": "2024-09-16",
+          "sample_to": "2026-12-08",
+          "ma20": 306.27,
+          "bias": 19.5,
+          "floor_bias": -8.1,
+          "ceiling_bias": 13.07,
+          "floor_price": 281.47,
+          "ceiling_price": 346.3,
+          "floor_mult": 0.919,
+          "ceiling_mult": 1.1307,
+          "to_floor_pct": -23.1,
+          "to_ceiling_pct": -5.38,
+          "percentile": 98.7,
+          "label": "已漲到天花板線"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 306.27,
+          "upper": 398.63,
+          "lower": 213.92,
+          "pct_b": 82.3,
+          "bandwidth": 60.31,
+          "sigma": 2.0,
+          "label": "貼近上軌"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2498": {
@@ -14792,6 +15168,54 @@
           "retail_5d_pct": -5.07
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2498",
+        "name": "宏達電",
+        "date": "2026-12-08",
+        "close": 34.7,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 844,
+        "trend": {
+          "insufficient": false,
+          "code": "bear",
+          "label": "長期空頭",
+          "ma240": 42.14,
+          "bias_ma240": -17.65,
+          "slope_up": false,
+          "note": "跌破年線、年線下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 825,
+          "sample_from": "2023-07-18",
+          "sample_to": "2026-12-08",
+          "ma20": 33.49,
+          "bias": 3.61,
+          "floor_bias": -10.55,
+          "ceiling_bias": 17.26,
+          "floor_price": 29.96,
+          "ceiling_price": 39.27,
+          "floor_mult": 0.8945,
+          "ceiling_mult": 1.1726,
+          "to_floor_pct": -13.66,
+          "to_ceiling_pct": 13.18,
+          "percentile": 84.6,
+          "label": "偏高、接近天花板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 33.49,
+          "upper": 37.11,
+          "lower": 29.87,
+          "pct_b": 66.7,
+          "bandwidth": 21.62,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "6669": {
@@ -15851,6 +16275,54 @@
           "retail_5d_pct": 4.69
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "6669",
+        "name": "緯穎",
+        "date": "2026-12-08",
+        "close": 1505.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": true,
+        "history_days": 835,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 1665.69,
+          "bias_ma240": -9.65,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 816,
+          "sample_from": "2023-07-31",
+          "sample_to": "2026-12-08",
+          "ma20": 1535.0,
+          "bias": -1.95,
+          "floor_bias": -14.56,
+          "ceiling_bias": 18.27,
+          "floor_price": 1311.45,
+          "ceiling_price": 1815.44,
+          "floor_mult": 0.8544,
+          "ceiling_mult": 1.1827,
+          "to_floor_pct": -12.86,
+          "to_ceiling_pct": 20.63,
+          "percentile": 37.7,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 1535.0,
+          "upper": 1758.42,
+          "lower": 1311.58,
+          "pct_b": 43.3,
+          "bandwidth": 29.11,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2059": {
@@ -17339,6 +17811,54 @@
           "retail_5d_pct": -10.06
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2059",
+        "name": "川湖",
+        "date": "2026-12-08",
+        "close": 6545.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 835,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 6829.48,
+          "bias_ma240": -4.17,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 816,
+          "sample_from": "2023-07-31",
+          "sample_to": "2026-12-08",
+          "ma20": 6970.75,
+          "bias": -6.11,
+          "floor_bias": -16.52,
+          "ceiling_bias": 22.61,
+          "floor_price": 5818.86,
+          "ceiling_price": 8546.56,
+          "floor_mult": 0.8348,
+          "ceiling_mult": 1.2261,
+          "to_floor_pct": -11.09,
+          "to_ceiling_pct": 30.58,
+          "percentile": 17.4,
+          "label": "偏低、接近地板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 6970.75,
+          "upper": 8698.58,
+          "lower": 5242.92,
+          "pct_b": 37.7,
+          "bandwidth": 49.57,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "00631L": {
@@ -18840,6 +19360,62 @@
           "retail_5d_pct": -3.19
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "00631L",
+        "name": "元大50正2",
+        "date": "2026-12-08",
+        "close": 24.68,
+        "is_etf": true,
+        "leveraged": true,
+        "split_adjusted": true,
+        "history_days": 871,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 28.91,
+          "bias_ma240": -14.64,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 852,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 26.84,
+          "bias": -8.06,
+          "floor_bias": -17.84,
+          "ceiling_bias": 13.94,
+          "floor_price": 22.06,
+          "ceiling_price": 30.58,
+          "floor_mult": 0.8216,
+          "ceiling_mult": 1.1394,
+          "to_floor_pct": -10.63,
+          "to_ceiling_pct": 23.92,
+          "percentile": 7.9,
+          "label": "偏低、接近地板"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 26.84,
+          "upper": 32.72,
+          "lower": 20.97,
+          "pct_b": 31.6,
+          "bandwidth": 43.75,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。",
+        "action": {
+          "code": "HOLD",
+          "label": "照原計畫定期定額",
+          "why": [
+            "乖離 -8.06%，在股性帶的第 7.9 百分位（偏低、接近地板）；再跌 10.63% 碰到地板線 22.06",
+            "長期盤整：跌破年線但年線還沒下彎"
+          ]
+        }
       }
     },
     "5274": {
@@ -20328,6 +20904,54 @@
           "retail_5d_pct": 17.32
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "5274",
+        "name": "信驊",
+        "date": "2026-12-08",
+        "close": 11215.0,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 826,
+        "trend": {
+          "insufficient": false,
+          "code": "neutral",
+          "label": "長期盤整",
+          "ma240": 13702.5,
+          "bias_ma240": -18.15,
+          "slope_up": true,
+          "note": "跌破年線但年線還沒下彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 807,
+          "sample_from": "2023-08-14",
+          "sample_to": "2026-12-08",
+          "ma20": 10372.25,
+          "bias": 8.13,
+          "floor_bias": -19.72,
+          "ceiling_bias": 18.44,
+          "floor_price": 8327.3,
+          "ceiling_price": 12284.52,
+          "floor_mult": 0.8028,
+          "ceiling_mult": 1.1844,
+          "to_floor_pct": -25.75,
+          "to_ceiling_pct": 9.54,
+          "percentile": 76.1,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 10372.25,
+          "upper": 13143.07,
+          "lower": 7601.43,
+          "pct_b": 65.2,
+          "bandwidth": 53.43,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     },
     "2603": {
@@ -21816,6 +22440,54 @@
           "retail_5d_pct": -11.01
         },
         "notes": []
+      },
+      "band": {
+        "stock_id": "2603",
+        "name": "長榮",
+        "date": "2026-12-08",
+        "close": 259.5,
+        "is_etf": false,
+        "leveraged": false,
+        "split_adjusted": false,
+        "history_days": 875,
+        "trend": {
+          "insufficient": false,
+          "code": "bull",
+          "label": "長期多頭",
+          "ma240": 216.12,
+          "bias_ma240": 20.07,
+          "slope_up": true,
+          "note": "站在年線上、年線上彎"
+        },
+        "floor": {
+          "insufficient": false,
+          "samples": 856,
+          "sample_from": "2023-06-01",
+          "sample_to": "2026-12-08",
+          "ma20": 254.22,
+          "bias": 2.07,
+          "floor_bias": -14.06,
+          "ceiling_bias": 13.3,
+          "floor_price": 218.49,
+          "ceiling_price": 288.04,
+          "floor_mult": 0.8594,
+          "ceiling_mult": 1.133,
+          "to_floor_pct": -15.8,
+          "to_ceiling_pct": 11.0,
+          "percentile": 61.1,
+          "label": "股性帶中段"
+        },
+        "bollinger": {
+          "insufficient": false,
+          "mid": 254.22,
+          "upper": 271.58,
+          "lower": 236.87,
+          "pct_b": 65.2,
+          "bandwidth": 13.65,
+          "sigma": 2.0,
+          "label": "通道中段"
+        },
+        "method": "地板線／天花板線＝20日均線乖離率的歷史分布（負乖離第 5 / 正乖離第 95 百分位），作法出自權證小哥「地板天花板反轉價位監控表」。原作者說明這組線看的是短線波動特性，不是長線趨勢判斷。"
       }
     }
   }
