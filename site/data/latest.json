@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T22:47:49.315991+08:00",
-  "generated_at_display": "2026-12-31 22:47（台北時間）",
+  "generated_at": "2027-01-01T23:14:02.936030+08:00",
+  "generated_at_display": "2027-01-01 23:14（台北時間）",
   "market": {
     "bullish": true,
     "close": 38835.27,
     "ma20": 38497.7045,
     "note": "▲ 加權 38835 站上 20 日線 (+0.9%)，BUY 訊號照常發出"
   },
-  "night_note": "🔴 昨晚夜盤 -1.84%（大跌・逆風），BUY 全數降為 WATCH（情緒保守）",
+  "night_note": "🟠 昨晚夜盤 -1.31%（小跌・逆風），BUY 保留但標逆風、留意開盤承壓",
   "watchlist_count": 14,
   "strategies": [
     {
@@ -26,11 +26,12 @@
         {
           "stock_id": "0050",
           "name": "元大台灣50",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "5-2-0 搶反彈四問未過：④有沒有過高——收盤90.90尚未突破近20日內任一轉折高",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 68.8,
@@ -83,17 +84,18 @@
         {
           "stock_id": "2059",
           "name": "川湖",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
-            "5-2-0 搶反彈四問未過：④有沒有過高——收盤6200.00尚未突破近20日內任一轉折高"
+            "5-2-0 搶反彈四問未過：④有沒有過高——收盤6200.00尚未突破近20日內任一轉折高",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 67.5,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 28.38,
-            "roe_min": 16.45,
+            "eps_min": 64.59,
+            "roe_min": 29.16,
             "tech_score": 74,
             "tech_signals": [
               "KD黃金交叉",
@@ -139,18 +141,19 @@
         {
           "stock_id": "7765",
           "name": "中華資安",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "對MA20乖離 +59.7% 已過熱（>20%），手冊 7-5：此處該談停利與減碼，不是進場",
             "基本面未過門檻",
-            "已突破布林上軌，追高風險"
+            "已突破布林上軌，追高風險",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 65.3,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 7.8,
+            "eps_min": 8.75,
             "roe_min": null,
             "tech_score": 76,
             "tech_signals": [
@@ -198,18 +201,19 @@
         {
           "stock_id": "2498",
           "name": "宏達電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "5-2-0 搶反彈四問未過：④有沒有過高——收盤32.65尚未突破近20日內任一轉折高",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 61.4,
           "components": {
             "fundamental_pass": false,
             "eps_min": -4.11,
-            "roe_min": -12.67,
+            "roe_min": -6.53,
             "tech_score": 76,
             "tech_signals": [
               "MACD多頭",
@@ -257,19 +261,20 @@
         {
           "stock_id": "2603",
           "name": "長榮",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "5-2-0 搶反彈四問未過：①有沒有急跌——近20日最大回檔14.0%（271.0→233.0），門檻15%",
             "基本面未過門檻",
-            "偵測到放量滯漲，高檔爆量疑似出貨"
+            "偵測到放量滯漲，高檔爆量疑似出貨",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 55.8,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 16.7,
-            "roe_min": 8.92,
+            "eps_min": 31.68,
+            "roe_min": 9.72,
             "tech_score": 66,
             "tech_signals": [
               "均線多頭",
@@ -319,14 +324,14 @@
         {
           "stock_id": "2454",
           "name": "聯發科",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [],
           "action": "SKIP",
-          "signal_score": 80.1,
+          "signal_score": 80.0,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 48.51,
+            "eps_min": 47.95,
             "roe_min": 22.05,
             "tech_score": 93,
             "tech_signals": [
@@ -334,8 +339,8 @@
               "MACD多頭",
               "三白兵"
             ],
-            "backtest_winrate": 0.478,
-            "backtest_samples": 180,
+            "backtest_winrate": 0.475,
+            "backtest_samples": 179,
             "volume_patterns": [
               "低量柱"
             ],
@@ -374,15 +379,15 @@
         {
           "stock_id": "2308",
           "name": "台達電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [],
           "action": "SKIP",
           "signal_score": 76.7,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 12.86,
-            "roe_min": 19.19,
+            "eps_min": 13.56,
+            "roe_min": 23.92,
             "tech_score": 78,
             "tech_signals": [
               "KD黃金交叉",
@@ -429,23 +434,23 @@
         {
           "stock_id": "2330",
           "name": "台積電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [],
           "action": "SKIP",
-          "signal_score": 67.8,
+          "signal_score": 67.7,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 32.34,
-            "roe_min": 23.97,
+            "eps_min": 45.26,
+            "roe_min": 29.01,
             "tech_score": 62,
             "tech_signals": [
               "KD黃金交叉",
               "MACD多頭",
               "母子線"
             ],
-            "backtest_winrate": 0.685,
-            "backtest_samples": 203,
+            "backtest_winrate": 0.683,
+            "backtest_samples": 202,
             "volume_patterns": [
               "平量柱"
             ],
@@ -484,7 +489,7 @@
         {
           "stock_id": "2327",
           "name": "國巨",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "已在月線下方 7 日",
@@ -494,7 +499,7 @@
           "signal_score": 60.6,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 26.9,
+            "eps_min": 14.32,
             "roe_min": 12.15,
             "tech_score": 73,
             "tech_signals": [
@@ -543,7 +548,7 @@
         {
           "stock_id": "2317",
           "name": "鴻海",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "基本面未過門檻"
@@ -552,15 +557,15 @@
           "signal_score": 54.9,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 10.25,
-            "roe_min": 8.07,
+            "eps_min": 11.01,
+            "roe_min": 11.27,
             "tech_score": 58,
             "tech_signals": [
               "MACD多頭",
               "錘子"
             ],
-            "backtest_winrate": 0.538,
-            "backtest_samples": 208,
+            "backtest_winrate": 0.536,
+            "backtest_samples": 207,
             "volume_patterns": [
               "低量柱"
             ],
@@ -599,7 +604,7 @@
         {
           "stock_id": "5274",
           "name": "信驊",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "已在月線下方 6 日"
@@ -608,8 +613,8 @@
           "signal_score": 50.9,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 26.66,
-            "roe_min": 26.25,
+            "eps_min": 68.05,
+            "roe_min": 45.13,
             "tech_score": 38,
             "tech_signals": [
               "多方吞噬"
@@ -656,7 +661,7 @@
         {
           "stock_id": "00631L",
           "name": "元大50正2",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "基本面未過門檻"
@@ -712,25 +717,25 @@
         {
           "stock_id": "2408",
           "name": "南亞科",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "已在月線下方 9 日",
             "基本面未過門檻"
           ],
           "action": "SKIP",
-          "signal_score": 35.9,
+          "signal_score": 36.0,
           "components": {
             "fundamental_pass": false,
-            "eps_min": -2.4,
-            "roe_min": -4.46,
+            "eps_min": -1.64,
+            "roe_min": -1.14,
             "tech_score": 35,
             "tech_signals": [
               "MACD多頭",
               "流星"
             ],
-            "backtest_winrate": 0.364,
-            "backtest_samples": 217,
+            "backtest_winrate": 0.366,
+            "backtest_samples": 216,
             "volume_patterns": [
               "縮量柱",
               "低量柱"
@@ -771,7 +776,7 @@
         {
           "stock_id": "6669",
           "name": "緯穎",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "kline-chu",
           "risk_notes": [
             "價格資料不足"
@@ -787,8 +792,8 @@
       "summary": {
         "total": 14,
         "sell": 0,
-        "buy": 0,
-        "watch": 8,
+        "buy": 4,
+        "watch": 4,
         "skip": 6,
         "error": 0
       },
@@ -796,24 +801,24 @@
         {
           "stock_id": "2330",
           "name": "台積電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
-            "昨晚夜盤大跌 -1.8%，自動降為 WATCH"
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
-          "action": "WATCH",
-          "signal_score": 77.1,
+          "action": "BUY",
+          "signal_score": 77.0,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 32.34,
-            "roe_min": 23.97,
+            "eps_min": 45.26,
+            "roe_min": 29.01,
             "tech_score": 62,
             "tech_signals": [
               "KD黃金交叉",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.712,
-            "backtest_samples": 208,
+            "backtest_winrate": 0.71,
+            "backtest_samples": 207,
             "volume_patterns": [
               "平量柱"
             ],
@@ -849,17 +854,17 @@
         {
           "stock_id": "2308",
           "name": "台達電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
-            "昨晚夜盤大跌 -1.8%，自動降為 WATCH"
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
-          "action": "WATCH",
+          "action": "BUY",
           "signal_score": 73.7,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 12.86,
-            "roe_min": 19.19,
+            "eps_min": 13.56,
+            "roe_min": 23.92,
             "tech_score": 70,
             "tech_signals": [
               "KD黃金交叉",
@@ -902,18 +907,18 @@
         {
           "stock_id": "2059",
           "name": "川湖",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 46% 低於五成",
-            "昨晚夜盤大跌 -1.8%，自動降為 WATCH"
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
-          "action": "WATCH",
+          "action": "BUY",
           "signal_score": 69.2,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 28.38,
-            "roe_min": 16.45,
+            "eps_min": 64.59,
+            "roe_min": 29.16,
             "tech_score": 70,
             "tech_signals": [
               "KD黃金交叉",
@@ -956,25 +961,25 @@
         {
           "stock_id": "2454",
           "name": "聯發科",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
-            "歷史勝率 43% 低於五成",
-            "昨晚夜盤大跌 -1.8%，自動降為 WATCH"
+            "歷史勝率 42% 低於五成",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
-          "action": "WATCH",
-          "signal_score": 68.0,
+          "action": "BUY",
+          "signal_score": 67.9,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 48.51,
+            "eps_min": 47.95,
             "roe_min": 22.05,
             "tech_score": 70,
             "tech_signals": [
               "KD黃金交叉",
               "MACD多頭"
             ],
-            "backtest_winrate": 0.426,
-            "backtest_samples": 188,
+            "backtest_winrate": 0.422,
+            "backtest_samples": 187,
             "volume_patterns": [
               "低量柱"
             ],
@@ -1010,10 +1015,11 @@
         {
           "stock_id": "0050",
           "name": "元大台灣50",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 60.9,
@@ -1063,17 +1069,18 @@
         {
           "stock_id": "5274",
           "name": "信驊",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
-            "歷史勝率 50% 低於五成"
+            "歷史勝率 50% 低於五成",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 56.7,
           "components": {
             "fundamental_pass": true,
-            "eps_min": 26.66,
-            "roe_min": 26.25,
+            "eps_min": 68.05,
+            "roe_min": 45.13,
             "tech_score": 23,
             "tech_signals": [],
             "backtest_winrate": 0.495,
@@ -1115,17 +1122,18 @@
         {
           "stock_id": "7765",
           "name": "中華資安",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "基本面未過門檻",
-            "已突破布林上軌，追高風險"
+            "已突破布林上軌，追高風險",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 53.8,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 7.8,
+            "eps_min": 8.75,
             "roe_min": null,
             "tech_score": 68,
             "tech_signals": [
@@ -1169,11 +1177,12 @@
         {
           "stock_id": "00631L",
           "name": "元大50正2",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 44% 低於五成",
-            "基本面未過門檻"
+            "基本面未過門檻",
+            "昨晚夜盤逆風 -1.3%，留意開盤承壓"
           ],
           "action": "WATCH",
           "signal_score": 50.4,
@@ -1223,7 +1232,7 @@
         {
           "stock_id": "2327",
           "name": "國巨",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 37% 低於五成",
@@ -1233,7 +1242,7 @@
           "signal_score": 48.8,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 26.9,
+            "eps_min": 14.32,
             "roe_min": 12.15,
             "tech_score": 73,
             "tech_signals": [
@@ -1279,7 +1288,7 @@
         {
           "stock_id": "2317",
           "name": "鴻海",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "基本面未過門檻"
@@ -1288,14 +1297,14 @@
           "signal_score": 48.3,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 10.25,
-            "roe_min": 8.07,
+            "eps_min": 11.01,
+            "roe_min": 11.27,
             "tech_score": 45,
             "tech_signals": [
               "MACD多頭"
             ],
-            "backtest_winrate": 0.571,
-            "backtest_samples": 210,
+            "backtest_winrate": 0.569,
+            "backtest_samples": 209,
             "volume_patterns": [
               "低量柱"
             ],
@@ -1331,7 +1340,7 @@
         {
           "stock_id": "2498",
           "name": "宏達電",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 46% 低於五成",
@@ -1342,7 +1351,7 @@
           "components": {
             "fundamental_pass": false,
             "eps_min": -4.11,
-            "roe_min": -12.67,
+            "roe_min": -6.53,
             "tech_score": 53,
             "tech_signals": [
               "MACD多頭"
@@ -1386,7 +1395,7 @@
         {
           "stock_id": "2603",
           "name": "長榮",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 46% 低於五成",
@@ -1397,8 +1406,8 @@
           "signal_score": 44.9,
           "components": {
             "fundamental_pass": false,
-            "eps_min": 16.7,
-            "roe_min": 8.92,
+            "eps_min": 31.68,
+            "roe_min": 9.72,
             "tech_score": 48,
             "tech_signals": [
               "均線多頭",
@@ -1443,7 +1452,7 @@
         {
           "stock_id": "2408",
           "name": "南亞科",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "歷史勝率 35% 低於五成",
@@ -1453,14 +1462,14 @@
           "signal_score": 40.5,
           "components": {
             "fundamental_pass": false,
-            "eps_min": -2.4,
-            "roe_min": -4.46,
+            "eps_min": -1.64,
+            "roe_min": -1.14,
             "tech_score": 48,
             "tech_signals": [
               "MACD多頭"
             ],
-            "backtest_winrate": 0.352,
-            "backtest_samples": 219,
+            "backtest_winrate": 0.353,
+            "backtest_samples": 218,
             "volume_patterns": [
               "縮量柱",
               "低量柱"
@@ -1498,7 +1507,7 @@
         {
           "stock_id": "6669",
           "name": "緯穎",
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "strategy_id": "default",
           "risk_notes": [
             "價格資料不足"
@@ -3019,7 +3028,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -3031,17 +3040,17 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 2124.0,
           "bias": 1.22,
           "floor_bias": -7.95,
-          "ceiling_bias": 9.34,
+          "ceiling_bias": 9.35,
           "floor_price": 1955.16,
-          "ceiling_price": 2322.47,
+          "ceiling_price": 2322.51,
           "floor_mult": 0.9205,
-          "ceiling_mult": 1.0934,
+          "ceiling_mult": 1.0935,
           "to_floor_pct": -9.06,
           "to_ceiling_pct": 8.02,
           "percentile": 43.9,
@@ -4570,7 +4579,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 767,
+        "history_days": 766,
         "trend": {
           "insufficient": false,
           "code": "bear",
@@ -4582,19 +4591,19 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 748,
-          "sample_from": "2023-11-29",
+          "samples": 747,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 219.1,
           "bias": 2.46,
           "floor_bias": -10.04,
-          "ceiling_bias": 14.24,
+          "ceiling_bias": 14.27,
           "floor_price": 197.1,
-          "ceiling_price": 250.3,
+          "ceiling_price": 250.38,
           "floor_mult": 0.8996,
-          "ceiling_mult": 1.1424,
+          "ceiling_mult": 1.1427,
           "to_floor_pct": -12.21,
-          "to_ceiling_pct": 11.49,
+          "to_ceiling_pct": 11.53,
           "percentile": 64.3,
           "label": "股性帶中段"
         },
@@ -6111,7 +6120,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "bull",
@@ -6123,20 +6132,20 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 3649.0,
           "bias": 2.49,
           "floor_bias": -13.16,
-          "ceiling_bias": 21.42,
+          "ceiling_bias": 21.47,
           "floor_price": 3168.92,
-          "ceiling_price": 4430.69,
+          "ceiling_price": 4432.61,
           "floor_mult": 0.8684,
-          "ceiling_mult": 1.2142,
+          "ceiling_mult": 1.2147,
           "to_floor_pct": -15.27,
-          "to_ceiling_pct": 18.47,
-          "percentile": 59.4,
+          "to_ceiling_pct": 18.52,
+          "percentile": 59.5,
           "label": "股性帶中段"
         },
         "bollinger": {
@@ -7593,7 +7602,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -7605,19 +7614,19 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 302.6,
           "bias": -9.95,
           "floor_bias": -17.37,
-          "ceiling_bias": 30.94,
+          "ceiling_bias": 30.96,
           "floor_price": 250.04,
-          "ceiling_price": 396.21,
+          "ceiling_price": 396.29,
           "floor_mult": 0.8263,
-          "ceiling_mult": 1.3094,
+          "ceiling_mult": 1.3096,
           "to_floor_pct": -8.24,
-          "to_ceiling_pct": 45.4,
+          "to_ceiling_pct": 45.43,
           "percentile": 12.3,
           "label": "偏低、接近地板"
         },
@@ -9149,7 +9158,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -9161,19 +9170,19 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 1054.5,
           "bias": 5.74,
           "floor_bias": -18.4,
-          "ceiling_bias": 16.69,
+          "ceiling_bias": 16.7,
           "floor_price": 860.5,
-          "ceiling_price": 1230.47,
+          "ceiling_price": 1230.62,
           "floor_mult": 0.816,
-          "ceiling_mult": 1.1669,
+          "ceiling_mult": 1.167,
           "to_floor_pct": -22.83,
-          "to_ceiling_pct": 10.36,
+          "to_ceiling_pct": 10.37,
           "percentile": 72.2,
           "label": "股性帶中段"
         },
@@ -10698,7 +10707,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": true,
-        "history_days": 761,
+        "history_days": 760,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -10710,20 +10719,20 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 742,
-          "sample_from": "2023-11-29",
+          "samples": 741,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 346.07,
           "bias": -3.49,
           "floor_bias": -21.98,
-          "ceiling_bias": 27.5,
+          "ceiling_bias": 27.52,
           "floor_price": 270.01,
-          "ceiling_price": 441.26,
+          "ceiling_price": 441.33,
           "floor_mult": 0.7802,
-          "ceiling_mult": 1.275,
+          "ceiling_mult": 1.2752,
           "to_floor_pct": -19.16,
-          "to_ceiling_pct": 32.11,
-          "percentile": 24.1,
+          "to_ceiling_pct": 32.13,
+          "percentile": 24.2,
           "label": "股性帶中段"
         },
         "bollinger": {
@@ -12247,7 +12256,7 @@
         "is_etf": true,
         "leveraged": false,
         "split_adjusted": true,
-        "history_days": 763,
+        "history_days": 762,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -12259,25 +12268,25 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 744,
-          "sample_from": "2023-11-29",
+          "samples": 743,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
-          "ma20": 90.34,
+          "ma20": 90.33,
           "bias": 0.63,
           "floor_bias": -8.55,
-          "ceiling_bias": 8.12,
+          "ceiling_bias": 8.13,
           "floor_price": 82.61,
-          "ceiling_price": 97.67,
+          "ceiling_price": 97.68,
           "floor_mult": 0.9145,
-          "ceiling_mult": 1.0812,
+          "ceiling_mult": 1.0813,
           "to_floor_pct": -9.11,
           "to_ceiling_pct": 7.45,
-          "percentile": 38.4,
+          "percentile": 38.5,
           "label": "股性帶中段"
         },
         "bollinger": {
           "insufficient": false,
-          "mid": 90.34,
+          "mid": 90.33,
           "upper": 97.05,
           "lower": 83.62,
           "pct_b": 54.2,
@@ -12290,7 +12299,7 @@
           "code": "HOLD",
           "label": "照原計畫定期定額",
           "why": [
-            "乖離 0.63%，在股性帶的第 38.4 百分位（股性帶中段）；再跌 9.11% 碰到地板線 82.61",
+            "乖離 0.63%，在股性帶的第 38.5 百分位（股性帶中段）；再跌 9.11% 碰到地板線 82.61",
             "長期盤整：跌破年線但年線還沒下彎"
           ]
         }
@@ -15274,7 +15283,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "bear",
@@ -15286,20 +15295,20 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 32.59,
           "bias": 0.18,
           "floor_bias": -10.87,
-          "ceiling_bias": 20.12,
+          "ceiling_bias": 20.26,
           "floor_price": 29.05,
-          "ceiling_price": 39.15,
+          "ceiling_price": 39.19,
           "floor_mult": 0.8913,
-          "ceiling_mult": 1.2012,
+          "ceiling_mult": 1.2026,
           "to_floor_pct": -11.04,
-          "to_ceiling_pct": 19.9,
-          "percentile": 61.3,
+          "to_ceiling_pct": 20.04,
+          "percentile": 61.4,
           "label": "股性帶中段"
         },
         "bollinger": {
@@ -16507,7 +16516,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": true,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -16519,16 +16528,16 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 1545.5,
           "bias": 2.23,
-          "floor_bias": -14.69,
+          "floor_bias": -14.7,
           "ceiling_bias": 18.31,
-          "floor_price": 1318.42,
+          "floor_price": 1318.34,
           "ceiling_price": 1828.41,
-          "floor_mult": 0.8531,
+          "floor_mult": 0.853,
           "ceiling_mult": 1.1831,
           "to_floor_pct": -16.56,
           "to_ceiling_pct": 15.72,
@@ -18041,7 +18050,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -18053,19 +18062,19 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 6125.0,
           "bias": 1.22,
           "floor_bias": -17.67,
-          "ceiling_bias": 23.12,
+          "ceiling_bias": 23.14,
           "floor_price": 5042.45,
-          "ceiling_price": 7541.15,
+          "ceiling_price": 7542.31,
           "floor_mult": 0.8233,
-          "ceiling_mult": 1.2312,
+          "ceiling_mult": 1.2314,
           "to_floor_pct": -18.67,
-          "to_ceiling_pct": 21.63,
+          "to_ceiling_pct": 21.65,
           "percentile": 45.3,
           "label": "股性帶中段"
         },
@@ -19590,7 +19599,7 @@
         "is_etf": true,
         "leveraged": true,
         "split_adjusted": true,
-        "history_days": 764,
+        "history_days": 763,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -19602,8 +19611,8 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 745,
-          "sample_from": "2023-11-29",
+          "samples": 744,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 24.04,
           "bias": 0.74,
@@ -21085,7 +21094,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "neutral",
@@ -21097,19 +21106,19 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 11082.5,
           "bias": -10.53,
           "floor_bias": -19.79,
-          "ceiling_bias": 19.45,
+          "ceiling_bias": 19.5,
           "floor_price": 8889.56,
-          "ceiling_price": 13237.58,
+          "ceiling_price": 13243.22,
           "floor_mult": 0.8021,
-          "ceiling_mult": 1.1945,
+          "ceiling_mult": 1.195,
           "to_floor_pct": -10.34,
-          "to_ceiling_pct": 33.51,
+          "to_ceiling_pct": 33.57,
           "percentile": 8.0,
           "label": "偏低、接近地板"
         },
@@ -22617,7 +22626,7 @@
         "is_etf": false,
         "leveraged": false,
         "split_adjusted": false,
-        "history_days": 768,
+        "history_days": 767,
         "trend": {
           "insufficient": false,
           "code": "bull",
@@ -22629,14 +22638,14 @@
         },
         "floor": {
           "insufficient": false,
-          "samples": 749,
-          "sample_from": "2023-11-29",
+          "samples": 748,
+          "sample_from": "2023-11-30",
           "sample_to": "2026-12-31",
           "ma20": 258.3,
           "bias": 4.92,
           "floor_bias": -11.64,
           "ceiling_bias": 13.82,
-          "floor_price": 228.25,
+          "floor_price": 228.24,
           "ceiling_price": 293.99,
           "floor_mult": 0.8836,
           "ceiling_mult": 1.1382,
